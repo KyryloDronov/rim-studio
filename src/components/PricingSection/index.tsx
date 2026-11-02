@@ -11,8 +11,10 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { MetaViewContent } from "@/components/Meta/MetaViewContent";
 import { PricingTable } from "@/components/PricingTable";
 import { PricingTabBackground } from "@/components/PricingSection/PricingTabBackground";
+import { pricingViewContent } from "@/lib/meta/content-names";
 import {
   PRICING_BLUR_SETTLE_S,
   PRICING_REVEAL_DELAY_S,
@@ -152,6 +154,10 @@ export function PricingSection({ featuredTab = "paint" }: PricingSectionProps) {
       data-active-tab={activeTab}
       data-reduced-motion={prefersReducedMotion ? "true" : "false"}
     >
+      <MetaViewContent
+        contentKey={`pricing-${activeTab}`}
+        payload={pricingViewContent(activeTab)}
+      />
       <PricingTabBackground
         activeTab={activeTab}
         washAlpha={bgWash}

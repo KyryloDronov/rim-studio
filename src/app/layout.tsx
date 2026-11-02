@@ -8,10 +8,20 @@ import {
   type Locale,
 } from "@/i18n/types";
 import { SITE_THEME_COLOR } from "@/content/site-brand";
+import { META_DOMAIN_VERIFICATION } from "@/lib/meta/config";
 import { siteIconsMetadata } from "@/lib/site-icons-metadata";
 import "./globals.css";
 
-export const metadata: Metadata = siteIconsMetadata;
+export const metadata: Metadata = {
+  ...siteIconsMetadata,
+  verification: META_DOMAIN_VERIFICATION
+    ? {
+        other: {
+          "facebook-domain-verification": META_DOMAIN_VERIFICATION,
+        },
+      }
+    : undefined,
+};
 
 export const viewport: Viewport = {
   themeColor: SITE_THEME_COLOR,

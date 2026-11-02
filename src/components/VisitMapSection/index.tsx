@@ -12,6 +12,7 @@ import {
 } from "@/components/StudioMessengerLinks";
 import { STUDIO_EMAIL } from "@/content/studio-location";
 import { StudioDirectionsModal } from "@/components/StudioDirectionsModal";
+import { trackMetaFindLocation } from "@/lib/meta/pixel";
 import { useConsultationPage } from "@/hooks/useConsultationPage";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { FormSuccessState } from "@/components/forms/FormSuccessState";
@@ -133,7 +134,10 @@ export function VisitMapSection() {
                   <button
                     type="button"
                     className={styles.addressTrigger}
-                    onClick={() => setDirectionsOpen(true)}
+                    onClick={() => {
+                      trackMetaFindLocation("address-click");
+                      setDirectionsOpen(true);
+                    }}
                     aria-label={contactSheet.addressActionLabel}
                   >
                     <span className={styles.addressCopy}>

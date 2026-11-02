@@ -6,6 +6,10 @@ import {
   isConsultationRateLimitExceeded,
   recordConsultationFormSubmission,
 } from "@/lib/consultation-form-rate-limit";
+import { leadContentName } from "@/lib/meta/content-names";
+import { getMetaBrowserCookies } from "@/lib/meta/cookies";
+import { createMetaEventId } from "@/lib/meta/event-id";
+import { trackMetaLead } from "@/lib/meta/pixel";
 
 export function normalizePhoneDigits(phone: string): string {
   return phone.replace(/\D/g, "");
@@ -62,6 +66,11 @@ export async function submitConsultationRequest(
     return { ok: false, reason: "rateLimit" };
   }
 
+  const metaEventId = createMetaEventId();
+  const { fbp, fbc } = getMetaBrowserCookies();
+  const eventSourceUrl =
+    typeof window !== "undefined" ? window.location.href : undefined;
+
   try {
     const response = await fetch("/api/consultation", {
       method: "POST",
@@ -73,6 +82,10 @@ export async function submitConsultationRequest(
         page: input.page,
         locale: input.locale,
         marketingOptIn: input.marketingOptIn,
+        metaEventId,
+        fbp,
+        fbc,
+        eventSourceUrl,
       }),
     });
 
@@ -80,6 +93,7 @@ export async function submitConsultationRequest(
       return { ok: false, reason: "server" };
     }
 
+    trackMetaLead(leadContentName(input.source), metaEventId);
     recordConsultationFormSubmission();
     return { ok: true };
   } catch {

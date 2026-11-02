@@ -32,6 +32,7 @@ import {
   consultationSubmitErrorMessage,
   submitConsultationRequest,
 } from "@/lib/consultation-request";
+import { trackMetaFindLocation } from "@/lib/meta/pixel";
 import {
   PhoneInputMessengerRow,
   StudioPhoneRow,
@@ -224,6 +225,7 @@ export function ContactPageSection() {
                 block
                 icon={<Navigation strokeWidth={1.75} aria-hidden />}
                 onClick={() => {
+                  trackMetaFindLocation("google-directions");
                   window.open(directionsUrl, "_blank", "noopener,noreferrer");
                 }}
               >
