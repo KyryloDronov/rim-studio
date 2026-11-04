@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentPage } from "@/components/ContentPage";
+import { BreadcrumbJsonLd } from "@/components/Seo/BreadcrumbJsonLd";
+import { WebPageJsonLd } from "@/components/Seo/WebPageJsonLd";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSeoCopy } from "@/i18n/seo";
 import { isLocale } from "@/i18n/types";
@@ -21,7 +23,26 @@ export default async function AboutPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const { pages } = getDictionary(lang);
+  const { pages, meta, menu } = getDictionary(lang);
+  const seo = getSeoCopy(lang).about;
 
-  return <ContentPage title={pages.about.title} lead={pages.about.lead} />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        locale={lang}
+        items={[
+          { name: meta.siteName, pathname: "/" },
+          { name: menu.studio.about, pathname: "/about" },
+        ]}
+      />
+      <WebPageJsonLd
+        locale={lang}
+        pathname="/about"
+        name={seo.title}
+        description={seo.description}
+        type="AboutPage"
+      />
+      <ContentPage title={pages.about.title} lead={pages.about.lead} />
+    </>
+  );
 }

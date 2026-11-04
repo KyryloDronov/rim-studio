@@ -1,0 +1,136 @@
+/* Host: Booksy injects its button before the script — keep it out of layout flow. */
+.host {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.host :global(.booksy-widget-container),
+.host :global(.booksy-widget-container-dialog) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  border: 0 !important;
+}
+
+/* Our branded floating CTA */
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-accent-500);
+  color: var(--brand-ink-700);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px rgb(0 0 0 / 0.28),
+    0 2px 8px rgb(255 153 0 / 0.35);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fab:hover {
+  background: var(--brand-accent-400);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 0.32),
+    0 4px 12px rgb(255 153 0 / 0.4);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--brand-accent-400);
+  outline-offset: 3px;
+}
+
+.fabIcon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: var(--brand-ink-700);
+  color: var(--brand-accent-300);
+}
+
+.fabIcon svg {
+  width: 55%;
+  height: 55%;
+}
+
+.fabLabel {
+  padding-right: 0.15rem;
+}
+
+@media (max-width: 479px) {
+  .fab {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-inline: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/*
+ * Booksy dialog defaults to position:absolute — that stretches the document.
+ * Force a real fullscreen overlay + centered panel.
+ */
+:global(.booksy-widget-overlay) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100dvh !important;
+  z-index: 1100 !important;
+}
+
+:global(.booksy-widget-dialog) {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(420px, calc(100vw - 1.5rem)) !important;
+  max-height: min(90dvh, 860px) !important;
+  z-index: 1110 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45) !important;
+}
+
+:global(.booksy-widget-dialog iframe) {
+  display: block !important;
+  width: 100% !important;
+  max-height: min(90dvh, 860px) !important;
+}
+
+:global(.booksy-widget-mobile-overlay) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1120 !important;
+}

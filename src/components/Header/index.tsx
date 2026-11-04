@@ -140,8 +140,9 @@ export function Header({
         <div className={styles.left}>
           <motion.button
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={isMenuOpen ? t.header.close : t.header.menu}
             aria-expanded={isMenuOpen}
+            aria-controls="site-menu"
             className={styles.menuBtn}
             onClick={handleMenuClick}
           >
@@ -169,7 +170,7 @@ export function Header({
         <div className={styles.center}>
           <Link
             href={homeHref}
-            aria-label="Rim Studio home"
+            aria-label={t.a11y.homeLink}
             className={styles.logo}
             onClick={handleLogoClick}
           >

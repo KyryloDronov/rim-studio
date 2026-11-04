@@ -12,6 +12,10 @@ import {
 } from "@/content/site-pages";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizedPath } from "@/i18n/paths";
+import {
+  focusInitialIn,
+  trapFocusKeydown,
+} from "@/lib/focus-trap";
 import { lockScroll } from "@/lib/scrollLock";
 
 import styles from "./style.module.css";
@@ -102,6 +106,43 @@ const sectionVariants: Variants = {
   },
 };
 
+function MenuAmbientVideo({
+  src,
+  poster,
+  active,
+}: Readonly<{
+  src: string;
+  poster: string | null;
+  active: boolean;
+}>) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!active) {
+      video.pause();
+      return;
+    }
+    if (video.getAttribute("src") !== src) {
+      video.src = src;
+    }
+    video.preload = "metadata";
+    void video.play().catch(() => {});
+  }, [active, src]);
+
+  return (
+    <video
+      ref={videoRef}
+      poster={poster ?? undefined}
+      muted
+      loop
+      playsInline
+      preload="none"
+    />
+  );
+}
+
 export function Menu({
   isOpen,
   onClose,
@@ -113,6 +154,7 @@ export function Menu({
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const wavePathRef = useRef<SVGPathElement | null>(null);
   const menuWasOpenedRef = useRef(false);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const reactId = useId();
   const waveClipId = `menu-wave-${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
@@ -305,6 +347,35 @@ export function Menu({
 
   useEffect(() => {
     if (!isOpen) return;
+
+    const container = containerRef.current;
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    if (container) {
+      /* Defer until panel is visible / links are tabbable. */
+      const frame = requestAnimationFrame(() => {
+        focusInitialIn(container);
+      });
+
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          onClose?.();
+          return;
+        }
+        trapFocusKeydown(event, container);
+      };
+      window.addEventListener("keydown", onKey);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("keydown", onKey);
+        previouslyFocusedRef.current?.focus();
+        previouslyFocusedRef.current = null;
+      };
+    }
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose?.();
     };
@@ -349,13 +420,15 @@ export function Menu({
 
   return (
     <div
+      id="site-menu"
       ref={containerRef}
       className={styles.menu}
-      role="dialog"
-      aria-modal="true"
-      aria-label={t.menu.servicesHeading}
+      role={isOpen ? "dialog" : undefined}
+      aria-modal={isOpen ? true : undefined}
+      aria-label={isOpen ? t.menu.servicesHeading : undefined}
       aria-hidden={!isOpen}
       data-open={isOpen}
+      tabIndex={isOpen ? -1 : undefined}
     >
       <svg className={styles.clipResource} aria-hidden width={0} height={0}>
         <defs>
@@ -368,14 +441,10 @@ export function Menu({
       <div ref={panelRef} className={styles.menuPanel}>
         {videoSrc && (
           <div className={styles.videoWrapper} aria-hidden>
-            <video
+            <MenuAmbientVideo
               src={videoSrc}
-              poster={videoPoster ?? undefined}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
+              poster={videoPoster}
+              active={isOpen}
             />
             <div className={styles.videoOverlay} aria-hidden />
           </div>

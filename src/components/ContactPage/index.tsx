@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
-import { FormField } from "@/components/forms/FormField";
+import { fieldDescribedBy, FormField } from "@/components/forms/FormField";
 import { FormPrivacyNotice } from "@/components/forms/FormPrivacyNotice";
 import { FormSuccessState } from "@/components/forms/FormSuccessState";
 import { TextInput } from "@/components/forms/TextInput";
@@ -32,6 +32,7 @@ import {
   consultationSubmitErrorMessage,
   submitConsultationRequest,
 } from "@/lib/consultation-request";
+import { trackGaFindLocation } from "@/lib/analytics/track";
 import { trackMetaFindLocation } from "@/lib/meta/pixel";
 import {
   PhoneInputMessengerRow,
@@ -226,6 +227,7 @@ export function ContactPageSection() {
                 icon={<Navigation strokeWidth={1.75} aria-hidden />}
                 onClick={() => {
                   trackMetaFindLocation("google-directions");
+                  trackGaFindLocation("google-directions");
                   window.open(directionsUrl, "_blank", "noopener,noreferrer");
                 }}
               >
@@ -291,6 +293,11 @@ export function ContactPageSection() {
                     placeholder={formCopy.fields.namePlaceholder}
                     value={name}
                     invalid={Boolean(errors.name)}
+                    aria-describedby={fieldDescribedBy(
+                      `${reactId}-name`,
+                      false,
+                      Boolean(errors.name),
+                    )}
                     className={styles.formInput}
                     onChange={(event) => {
                       setName(event.target.value);
@@ -316,6 +323,11 @@ export function ContactPageSection() {
                       placeholder={formCopy.fields.phonePlaceholder}
                       value={phone}
                       invalid={Boolean(errors.phone)}
+                      aria-describedby={fieldDescribedBy(
+                        `${reactId}-phone`,
+                        false,
+                        Boolean(errors.phone),
+                      )}
                       className={styles.formInput}
                       onChange={(event) => {
                         setPhone(formatPolishPhoneInput(event.target.value));

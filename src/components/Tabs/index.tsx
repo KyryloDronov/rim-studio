@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type KeyboardEvent,
 } from "react";
 
 import styles from "./style.module.css";
@@ -151,6 +152,57 @@ export function Tabs({
     };
   }, [metricsAnchorRef, positionNotch]);
 
+  const focusTabByOffset = useCallback(
+    (offset: number) => {
+      if (items.length === 0) return;
+      const currentIndex = items.findIndex((item) => item.id === activeId);
+      const nextIndex =
+        (currentIndex + offset + items.length) % items.length;
+      const nextId = items[nextIndex]?.id;
+      if (!nextId) return;
+      setActiveId(nextId);
+      requestAnimationFrame(() => {
+        tabRefs.current.get(nextId)?.focus();
+      });
+    },
+    [activeId, items, setActiveId],
+  );
+
+  const handleTabListKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLUListElement>) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        event.preventDefault();
+        focusTabByOffset(1);
+        return;
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        event.preventDefault();
+        focusTabByOffset(-1);
+        return;
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        const firstId = items[0]?.id;
+        if (!firstId) return;
+        setActiveId(firstId);
+        requestAnimationFrame(() => {
+          tabRefs.current.get(firstId)?.focus();
+        });
+        return;
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        const lastId = items[items.length - 1]?.id;
+        if (!lastId) return;
+        setActiveId(lastId);
+        requestAnimationFrame(() => {
+          tabRefs.current.get(lastId)?.focus();
+        });
+      }
+    },
+    [focusTabByOffset, items, setActiveId],
+  );
+
   if (items.length === 0) return null;
 
   const rootClass = [
@@ -198,7 +250,11 @@ export function Tabs({
         className={styles.scrollViewport}
         data-lenis-prevent-horizontal
       >
-        <ul className={styles.list} role="tablist">
+        <ul
+          className={styles.list}
+          role="tablist"
+          onKeyDown={handleTabListKeyDown}
+        >
           {items.map((item) => {
             const isActive = item.id === activeId;
             return (

@@ -8,14 +8,14 @@ import styles from "./style.module.css";
 const ease = [0.76, 0, 0.24, 1] as const;
 
 export function LocaleSwitcher() {
-  const { locale, setLocale } = useLocale();
+  const { locale, setLocale, t } = useLocale();
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <div
       className={styles.localeTrack}
       role="group"
-      aria-label="Select language"
+      aria-label={t.a11y.languageGroup}
     >
       {LOCALES.map((code) => {
         const isActive = code === locale;
@@ -27,7 +27,10 @@ export function LocaleSwitcher() {
             className={styles.localeOption}
             data-active={isActive ? "true" : "false"}
             onClick={() => setLocale(code as Locale)}
-            aria-label={`Switch to ${LOCALE_NAME[code]}`}
+            aria-label={t.a11y.switchToLanguage.replace(
+              "{language}",
+              LOCALE_NAME[code],
+            )}
             aria-pressed={isActive}
           >
             {isActive ? (

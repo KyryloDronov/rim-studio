@@ -49,15 +49,20 @@ export function FaqSection({ pageKey }: FaqSectionProps) {
 
   if (!items.length) return null;
 
+  const titleId = `${FAQ_SECTION_ID}-title`;
+
   return (
     <section
       ref={sectionRef}
       id={FAQ_SECTION_ID}
       className={styles.section}
-      aria-label={listAriaLabel}
+      aria-labelledby={titleId}
     >
       <FaqJsonLd items={items} />
       <div className={styles.inner}>
+        <h2 id={titleId} className="srOnly">
+          {listAriaLabel}
+        </h2>
         <div ref={listRef} className={styles.list} role="list">
           {items.map((item) => (
             <FaqAccordionItem

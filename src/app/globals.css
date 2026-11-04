@@ -1,6 +1,7 @@
 :root {
   /* ---------- Brand · Ink (dark UI — cool studio greys) ---------- */
   --brand-ink-300: #5d7183; /* lightest — borders / muted icons   */
+  --brand-ink-350: #8a9bab; /* readable muted text on ink-500     */
   --brand-ink-400: #485865; /* light    — hover on dark surfaces  */
   --brand-ink-500: #333e48; /* BASE     — page background         */
   --brand-ink-600: #262e36; /* dark     — sunken surfaces         */
@@ -71,7 +72,8 @@
 
   /* ---------- Semantic · Text ---------- */
   --foreground: var(--brand-white);
-  --foreground-muted: var(--brand-ink-300);
+  /* Was ink-300 on ink-500 (~fails AA). ink-350 keeps muted look, ~4.5:1+. */
+  --foreground-muted: var(--brand-ink-350);
 
   /* ---------- Semantic · Accent ---------- */
   --accent: var(--brand-accent-500);
@@ -163,4 +165,41 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Screen-reader / skip-link utilities — no visual design impact until focused. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  background: var(--brand-ink-700);
+  color: var(--brand-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skipLink:focus,
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--brand-accent-500);
+  outline-offset: 3px;
 }

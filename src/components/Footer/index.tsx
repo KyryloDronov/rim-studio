@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { useReducedMotion } from "motion/react";
 import { Fragment, useEffect, useId, useMemo, useRef } from "react";
 import { runFooterScrollReveal, splitClaimRuns } from "@/animations";
+import { LazyAmbientVideo } from "@/components/LazyAmbientVideo";
 import { ProductCards } from "@/components/ProductCards";
 import { FOOTER_RECENT_WORKS_VISIBLE } from "@/content/footer-sections";
 import { STUDIO_SOCIAL } from "@/content/studio-location";
@@ -122,7 +123,7 @@ function FooterColumn({
   groupRef,
 }: FooterColumnProps) {
   return (
-    <div className={styles.column}>
+    <nav className={styles.column} aria-label={title}>
       <p className={`${styles.eyebrow} ${styles.revealAlpha}`}>{title}</p>
       <div
         className={styles.columnLinks}
@@ -146,7 +147,7 @@ function FooterColumn({
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -172,7 +173,10 @@ function FooterServicesBlock({
   const colB = items.slice(mid);
 
   return (
-    <div className={`${styles.column} ${styles.servicesColumn}`}>
+    <nav
+      className={`${styles.column} ${styles.servicesColumn}`}
+      aria-label={title}
+    >
       <p className={`${styles.eyebrow} ${styles.revealAlpha}`}>{title}</p>
       <div
         className={styles.servicesGrid}
@@ -204,7 +208,7 @@ function FooterServicesBlock({
           ))}
         </ul>
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -282,17 +286,9 @@ export function Footer({ ready = true }: FooterProps) {
       className={styles.footer}
       data-ready={ready ? "true" : "false"}
     >
-      {/* Looping video background. Muted + playsInline are required for
-          autoplay on iOS Safari; preload="auto" warms it before reveal. */}
+      {/* Below-fold ambient loop — load only when near viewport (LCP-safe). */}
       <div className={styles.videoBackground} aria-hidden="true">
-        <video
-          src="/video/footer_video_bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
+        <LazyAmbientVideo src="/video/footer_video_bg.mp4" />
         <div className={styles.videoOverlay} />
       </div>
 

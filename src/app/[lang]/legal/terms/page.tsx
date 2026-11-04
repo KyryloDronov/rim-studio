@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LegalPage } from "@/components/LegalPage";
+import { BreadcrumbJsonLd } from "@/components/Seo/BreadcrumbJsonLd";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSeoCopy } from "@/i18n/seo";
 import { isLocale } from "@/i18n/types";
@@ -23,15 +24,24 @@ export default async function TermsPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const { pages, footer } = getDictionary(lang);
+  const { pages, footer, meta, menu } = getDictionary(lang);
 
   return (
-    <LegalPage
-      locale={lang}
-      copy={pages.terms}
-      backLabel={pages.terms.backToHome}
-      currentDoc="terms"
-      docNav={footer.legalLinks}
-    />
+    <>
+      <BreadcrumbJsonLd
+        locale={lang}
+        items={[
+          { name: meta.siteName, pathname: "/" },
+          { name: menu.legal.terms, pathname: "/legal/terms" },
+        ]}
+      />
+      <LegalPage
+        locale={lang}
+        copy={pages.terms}
+        backLabel={pages.terms.backToHome}
+        currentDoc="terms"
+        docNav={footer.legalLinks}
+      />
+    </>
   );
 }

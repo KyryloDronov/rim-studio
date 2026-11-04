@@ -201,9 +201,9 @@ export function TestimonialsSection() {
     >
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p id={`${TESTIMONIALS_SECTION_ID}-title`} className={styles.eyebrow}>
+          <h2 id={`${TESTIMONIALS_SECTION_ID}-title`} className={styles.eyebrow}>
             {testimonials.eyebrow}
-          </p>
+          </h2>
         </header>
 
         <div

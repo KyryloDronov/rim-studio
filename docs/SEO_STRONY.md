@@ -5,27 +5,29 @@
 **Сайт:** `https://rim-studio.pl` (или `NEXT_PUBLIC_SITE_URL`)  
 **Языки:** PL — URL без префикса; RU — префикс `/ru`  
 **Рынок / гео в SEO:** Warszawa (Варшава) — в title, description, `geo.placename`, `areaServed` в JSON-LD.  
-**Адрес на картах и в разметке:** ul. Inwestycyjna 9, 05-800 Pruszków, Polska (юридический / фактический pin).  
+**Адрес на картах и в разметке:** ul. Inwestycyjna 9, 05-800 Pruszków, Polska (юридический / фактический pin).
 
-**Не подключено:** `og:image`, Twitter image, картинки в JSON-LD (`image: []`).  
+**OG / Twitter image:** `src/content/site-social-images.ts` → `LH_Performante_Narvi_Forged_1.png` (через `buildPageMetadata`).  
+**JSON-LD image/logo:** заполнены в `SiteJsonLd` (см. также `docs/BIG_TECH_STANDARDS_PLAN.md`).  
 **Favicon / PWA:** `public/favicon/`, метаданные в `src/app/layout.tsx`, `src/app/manifest.ts` → `/manifest.webmanifest`.
 
 ---
 
 ## Теги на каждой странице
 
-| Элемент | Значение |
-|--------|----------|
-| `<title>` | Уникальный title страницы |
-| `<meta name="description">` | Уникальное description |
-| `<meta name="keywords">` | Список keywords из SEO-копии |
-| `link rel="canonical"` | URL текущей языковой версии |
-| `link rel="alternate" hreflang` | `pl-PL`, `ru-RU`, `x-default` (x-default → PL) |
-| Open Graph | `type`, `title`, `description`, `url`, `locale`, `locale:alternate`; `siteName` из layout |
-| Twitter | `card=summary`, `title`, `description` |
-| Robots | `index, follow` |
-| Geo (`other`) | `geo.region=PL-MZ`, `geo.placename=Warszawa` |
-| JSON-LD (layout) | `AutoRepair`, `Organization`, `WebSite` |
+| Элемент                         | Значение                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| `<title>`                       | Уникальный title страницы                                                                   |
+| `<meta name="description">`     | Уникальное description                                                                      |
+| `<meta name="keywords">`        | Список keywords из SEO-копии                                                                |
+| `link rel="canonical"`          | URL текущей языковой версии                                                                 |
+| `link rel="alternate" hreflang` | `pl-PL`, `ru-RU`, `x-default` (x-default → PL)                                              |
+| Open Graph                      | `type`, `title`, `description`, `url`, `locale`, `locale:alternate`; `siteName` из layout   |
+| Twitter                         | `card=summary`, `title`, `description`                                                      |
+| Robots                          | `index, follow`                                                                             |
+| Geo (`other`)                   | `geo.region=PL-MZ`, `geo.placename=Warszawa`                                                |
+| JSON-LD (layout)                | `AutoRepair`, `Organization`, `WebSite` (+ image/logo)                                      |
+| JSON-LD (pages)                 | `BreadcrumbList`; services → `Service` + `FAQPage`; contact/about/services hub → page types |
 
 **Layout** (`src/app/[lang]/layout.tsx`): `metadataBase`, дефолт title/description с главной, шаблон title `%s · Rim Studio`, `applicationName`, базовый `og:siteName`. Canonical/hreflang задаёт каждая страница.
 
@@ -35,21 +37,21 @@
 
 ## URL
 
-| Страница | PL | RU |
-|----------|----|----|
-| Главная | `/` | `/ru` |
-| О студии | `/about` | `/ru/about` |
-| Контакты | `/contact` | `/ru/contact` |
-| Политика конфиденциальности | `/legal/privacy` | `/ru/legal/privacy` |
-| Регламент | `/legal/terms` | `/ru/legal/terms` |
-| Все услуги (хаб) | `/services` | `/ru/services` |
-| Покраска дисков | `/services/wheel-painting` | `/ru/services/wheel-painting` |
-| Шиномонтаж | `/services/tire-mounting` | `/ru/services/tire-mounting` |
-| Ремонт дисков | `/services/wheel-repair` | `/ru/services/wheel-repair` |
-| Алмазная проточка | `/services/diamond-cutting` | `/ru/services/diamond-cutting` |
-| Покраска суппортов | `/services/caliper-painting` | `/ru/services/caliper-painting` |
-| Покраска мото-дисков | `/services/motorcycle-wheel-painting` | `/ru/services/motorcycle-wheel-painting` |
-| Сварка TIG | `/services/tig-welding` | `/ru/services/tig-welding` |
+| Страница                    | PL                                    | RU                                       |
+| --------------------------- | ------------------------------------- | ---------------------------------------- |
+| Главная                     | `/`                                   | `/ru`                                    |
+| О студии                    | `/about`                              | `/ru/about`                              |
+| Контакты                    | `/contact`                            | `/ru/contact`                            |
+| Политика конфиденциальности | `/legal/privacy`                      | `/ru/legal/privacy`                      |
+| Регламент                   | `/legal/terms`                        | `/ru/legal/terms`                        |
+| Все услуги (хаб)            | `/services`                           | `/ru/services`                           |
+| Покраска дисков             | `/services/wheel-painting`            | `/ru/services/wheel-painting`            |
+| Шиномонтаж                  | `/services/tire-mounting`             | `/ru/services/tire-mounting`             |
+| Ремонт дисков               | `/services/wheel-repair`              | `/ru/services/wheel-repair`              |
+| Алмазная проточка           | `/services/diamond-cutting`           | `/ru/services/diamond-cutting`           |
+| Покраска суппортов          | `/services/caliper-painting`          | `/ru/services/caliper-painting`          |
+| Покраска мото-дисков        | `/services/motorcycle-wheel-painting` | `/ru/services/motorcycle-wheel-painting` |
+| Сварка TIG                  | `/services/tig-welding`               | `/ru/services/tig-welding`               |
 
 ---
 

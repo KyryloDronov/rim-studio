@@ -53,7 +53,7 @@ export function MediaThumbStrip({
   return (
     <div
       className={styles.thumbRegion}
-      role="tablist"
+      role="group"
       aria-label={ariaLabel}
       data-lenis-prevent-horizontal
     >
@@ -67,8 +67,8 @@ export function MediaThumbStrip({
               <div className={styles.thumbItem}>
                 <motion.button
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-current={isActive ? "true" : undefined}
+                  aria-label={item.thumbAlt}
                   className={`${styles.thumb} ${isActive ? styles.thumbActive : ""}`}
                   onClick={() => onSelect(item.id)}
                   onMouseEnter={() => setHoveredId(item.id)}
@@ -84,8 +84,7 @@ export function MediaThumbStrip({
                   <div
                     className={styles.thumbImage}
                     style={{ backgroundImage: `url(${item.thumbSrc})` }}
-                    role="img"
-                    aria-label={item.thumbAlt}
+                    aria-hidden
                   />
                 </motion.button>
               </div>

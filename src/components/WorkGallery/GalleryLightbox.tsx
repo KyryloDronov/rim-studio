@@ -11,6 +11,10 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import {
+  focusInitialIn,
+  trapFocusKeydown,
+} from "@/lib/focus-trap";
 import { useRegisterCloseOnNavigate } from "@/lib/navigation-overlays";
 import { lockScroll } from "@/lib/scrollLock";
 
@@ -56,7 +60,9 @@ export function GalleryLightbox({
   const prefersReducedMotion = useReducedMotion();
   const lenis = useLenis();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const thumbStripRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const activeItem = items[activeIndex];
 
   const goPrev = useCallback(() => {
@@ -71,7 +77,23 @@ export function GalleryLightbox({
 
   useEffect(() => {
     if (!open) return;
-    dialogRef.current?.focus();
+
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const frame = requestAnimationFrame(() => {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      focusInitialIn(dialog, closeBtnRef.current);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      previouslyFocusedRef.current?.focus();
+      previouslyFocusedRef.current = null;
+    };
   }, [open]);
 
   useEffect(() => {
@@ -99,20 +121,36 @@ export function GalleryLightbox({
     });
   }, [activeItem, open, prefersReducedMotion]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goPrev();
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goNext();
+        return;
+      }
+      trapFocusKeydown(event, dialog);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [goNext, goPrev, onClose, open]);
+
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") {
       event.preventDefault();
       onClose();
-      return;
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goPrev();
-      return;
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goNext();
     }
   };
 
@@ -139,6 +177,7 @@ export function GalleryLightbox({
       <div className={styles.toolbar}>
         <span className={styles.counter}>{counterLabel}</span>
         <button
+          ref={closeBtnRef}
           type="button"
           className={styles.closeBtn}
           onClick={onClose}
@@ -196,7 +235,7 @@ export function GalleryLightbox({
         <div
           ref={thumbStripRef}
           className={styles.thumbStrip}
-          role="tablist"
+          role="group"
           aria-label={counterLabel}
           data-lenis-prevent-horizontal
         >
@@ -206,17 +245,16 @@ export function GalleryLightbox({
               <button
                 key={item.id}
                 type="button"
-                role="tab"
                 data-lightbox-thumb={item.id}
-                aria-selected={isActive}
+                aria-current={isActive ? "true" : undefined}
+                aria-label={item.thumbAlt}
                 className={`${styles.thumb} ${isActive ? styles.thumbActive : ""}`}
                 onClick={() => onActiveIndexChange(index)}
               >
                 <span
                   className={styles.thumbImage}
                   style={{ backgroundImage: `url(${item.src})` }}
-                  role="img"
-                  aria-label={item.thumbAlt}
+                  aria-hidden
                 />
               </button>
             );

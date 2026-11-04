@@ -343,10 +343,16 @@ export function ContactSheet() {
                         id={`${reactId}-phone`}
                         name="phone"
                         type="tel"
+                        autoComplete="tel"
                         inputMode="tel"
                         placeholder={copy.callbackPhonePlaceholder}
                         value={callbackPhone}
                         invalid={callbackPhoneInvalid}
+                        aria-describedby={
+                          callbackPhoneInvalid
+                            ? `${reactId}-phone-error`
+                            : undefined
+                        }
                         className={styles.callbackInput}
                         onChange={(event) => {
                           setCallbackPhone(event.target.value);
@@ -355,7 +361,11 @@ export function ContactSheet() {
                       />
                     </PhoneInputMessengerRow>
                     {callbackPhoneInvalid ? (
-                      <p className={styles.callbackError} role="alert">
+                      <p
+                        id={`${reactId}-phone-error`}
+                        className={styles.callbackError}
+                        role="alert"
+                      >
                         {copy.callbackPhoneRequired}
                       </p>
                     ) : null}

@@ -9,6 +9,7 @@ import {
   STUDIO_COORDINATES,
   buildGoogleDirectionsUrl,
 } from "@/content/studio-location";
+import { trackGaFindLocation } from "@/lib/analytics/track";
 import { trackMetaFindLocation } from "@/lib/meta/pixel";
 
 import styles from "./style.module.css";
@@ -40,6 +41,7 @@ export function StudioDirectionsModal({
 
   const openGoogleMaps = () => {
     trackMetaFindLocation("google-directions");
+    trackGaFindLocation("google-directions");
     window.open(directionsUrl, "_blank", "noopener,noreferrer");
     onOpenChange(false);
   };

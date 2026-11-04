@@ -19,5 +19,5 @@ export default async function MotorcycleWheelPaintingPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  return <ServiceLandingPage pageKey={PAGE_KEY} />;
+  return <ServiceLandingPage locale={lang} pageKey={PAGE_KEY} />;
 }

@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import {
+  SITE_OG_IMAGE_ALT,
+  SITE_OG_IMAGE_HEIGHT,
+  SITE_OG_IMAGE_PATH,
+  SITE_OG_IMAGE_WIDTH,
+} from "@/content/site-social-images";
 import { localizedPath } from "@/i18n/paths";
 import type { SeoPageCopy } from "@/i18n/seo/types";
 import {
@@ -35,9 +41,18 @@ export function buildPageMetadata(
 ): Metadata {
   const canonicalPath = localizedPath(locale, pathname);
   const { title, description, keywords } = seo;
+  const ogImages = [
+    {
+      url: SITE_OG_IMAGE_PATH,
+      width: SITE_OG_IMAGE_WIDTH,
+      height: SITE_OG_IMAGE_HEIGHT,
+      alt: SITE_OG_IMAGE_ALT,
+    },
+  ];
 
   return {
-    title,
+    /* SEO copy already includes the brand — avoid layout template doubling. */
+    title: { absolute: title },
     description,
     keywords: [...keywords],
     alternates: {
@@ -53,11 +68,13 @@ export function buildPageMetadata(
       alternateLocale: LOCALES.filter((code) => code !== locale).map(
         (code) => LOCALE_OG[code],
       ),
+      images: ogImages,
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: [SITE_OG_IMAGE_PATH],
     },
     robots: robots ?? { index: true, follow: true },
     other: {

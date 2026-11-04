@@ -1,25 +1,27 @@
 import {
-  STUDIO_ADDRESS_FULL,
   STUDIO_EMAIL,
   STUDIO_PHONE_DISPLAY,
 } from "@/content/studio-location";
 
 /**
- * Dane prawne administratora — uzupełnij zgodnie z docs/DANE_PRAWNE.md
- * (KRS, NIP, pełny adres siedziby).
+ * Dane prawne administratora (siedziba / NIP).
+ * Adres na mapach i w kontakcie klienta = `studio-location.ts` (Pruszków)
+ * — to osobny adres studia, nie siedziba KRS.
  */
 export const LEGAL_ENTITY = {
   brandName: "Rim Studio",
-  companyName: "Rim Studio Sp. z o.o.",
+  companyName: "RIM STUDIO Spółka z ograniczoną odpowiedzialnością",
   email: STUDIO_EMAIL,
   phone: STUDIO_PHONE_DISPLAY,
-  city: "Pruszków",
+  city: "Warszawa",
   country: "Polska",
-  /** Pełny adres siedziby (ulica, kod, miasto). */
-  registeredAddress: STUDIO_ADDRESS_FULL,
-  nip: "0000000000",
-  krs: "0000000000",
-  regon: "000000000",
+  /** Adres siedziby (KRS) — nie pin na mapie. */
+  registeredAddress: "ul. Wolińska 4, 03-699 Warszawa",
+  /** NIP (10 cyfr). */
+  nip: "5243068549",
+  /** NIP w formacie VAT UE. */
+  vatUe: "PL5243068549",
+  krs: "0001229894",
 } as const;
 
 export type LegalPlaceholderKey = keyof typeof LEGAL_PLACEHOLDER_MAP;
@@ -33,8 +35,8 @@ const LEGAL_PLACEHOLDER_MAP = {
   country: LEGAL_ENTITY.country,
   registeredAddress: LEGAL_ENTITY.registeredAddress,
   nip: LEGAL_ENTITY.nip,
+  vatUe: LEGAL_ENTITY.vatUe,
   krs: LEGAL_ENTITY.krs,
-  regon: LEGAL_ENTITY.regon,
 } as const;
 
 /** Podstawia `{{klucz}}` w tekstach polityki / regulaminu. */

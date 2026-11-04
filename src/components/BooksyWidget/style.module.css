@@ -1,0 +1,214 @@
+/* Host: Booksy injects its button before the script — keep it out of layout flow. */
+.host {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.host :global(.booksy-widget-container),
+.host :global(.booksy-widget-container-dialog) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  border: 0 !important;
+}
+
+/* Our branded floating CTA */
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-accent-500);
+  color: var(--brand-ink-700);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px rgb(0 0 0 / 0.28),
+    0 2px 8px rgb(255 153 0 / 0.35);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fab:hover {
+  background: var(--brand-accent-400);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 0.32),
+    0 4px 12px rgb(255 153 0 / 0.4);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--brand-accent-400);
+  outline-offset: 3px;
+}
+
+.fabIcon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: var(--brand-ink-700);
+  color: var(--brand-accent-300);
+}
+
+.fabIcon svg {
+  width: 55%;
+  height: 55%;
+}
+
+.fabLabel {
+  padding-right: 0.15rem;
+}
+
+@media (max-width: 479px) {
+  .fab {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-inline: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/*
+ * Booksy dialog — wider on desktop (~2×), adaptive on smaller screens.
+ * Fixed overlay so the document does not stretch.
+ */
+:global(.booksy-widget-overlay) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100dvh !important;
+  z-index: 1100 !important;
+  cursor: pointer;
+}
+
+:global(.booksy-widget-dialog) {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(840px, calc(100vw - 2rem)) !important;
+  max-height: min(92dvh, 920px) !important;
+  z-index: 1110 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45) !important;
+  cursor: default;
+}
+
+:global(.booksy-widget-dialog iframe) {
+  display: block !important;
+  width: 100% !important;
+  height: min(92dvh, 920px) !important;
+  max-height: min(92dvh, 920px) !important;
+  border: 0 !important;
+}
+
+@media (max-width: 767px) {
+  :global(.booksy-widget-dialog) {
+    width: calc(100vw - 1rem) !important;
+    max-height: min(94dvh, 100%) !important;
+    border-radius: 14px !important;
+  }
+
+  :global(.booksy-widget-dialog iframe) {
+    height: min(94dvh, 100%) !important;
+    max-height: min(94dvh, 100%) !important;
+  }
+}
+
+@media (max-width: 479px) {
+  :global(.booksy-widget-dialog) {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+  }
+
+  :global(.booksy-widget-dialog iframe) {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+}
+
+:global(.booksy-widget-mobile-overlay) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1120 !important;
+}
+
+/* Sticky close — sits on the dialog chrome, above the iframe */
+:global(.rim-booksy-close) {
+  position: absolute !important;
+  top: 0.7rem !important;
+  right: 0.7rem !important;
+  z-index: 5 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgb(29 29 31 / 0.92) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.28) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+:global(.rim-booksy-close:hover) {
+  background: rgb(45 45 49 / 0.96) !important;
+  transform: scale(1.04);
+}
+
+:global(.rim-booksy-close:focus-visible) {
+  outline: 2px solid var(--brand-accent-400) !important;
+  outline-offset: 3px !important;
+}
+
+:global(.rim-booksy-close svg) {
+  width: 1.15rem !important;
+  height: 1.15rem !important;
+  display: block !important;
+}
+
+@media (max-width: 479px) {
+  :global(.rim-booksy-close) {
+    top: max(0.65rem, env(safe-area-inset-top)) !important;
+    right: max(0.65rem, env(safe-area-inset-right)) !important;
+  }
+}

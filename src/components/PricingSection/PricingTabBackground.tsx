@@ -65,8 +65,8 @@ function AmbientVideo({ src, play }: AmbientVideoProps) {
         muted
         playsInline
         loop
-        autoPlay
-        preload="auto"
+        autoPlay={play}
+        preload={play ? "metadata" : "none"}
         aria-hidden
       />
     </div>

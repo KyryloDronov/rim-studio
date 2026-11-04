@@ -94,6 +94,20 @@ export type Dictionary = Readonly<{
     /** Header CTA pill — e.g. «Связаться с нами». */
     contact: string;
   }>;
+  /** Chrome a11y labels (skip link, home, locale switcher). */
+  a11y: Readonly<{
+    skipToContent: string;
+    homeLink: string;
+    languageGroup: string;
+    /** `{language}` — full locale name. */
+    switchToLanguage: string;
+  }>;
+  /** Cookie notice banner (informational; analytics always on). */
+  cookieConsent: Readonly<{
+    message: string;
+    confirm: string;
+    privacy: string;
+  }>;
   menu: Readonly<{
     servicesHeading: string;
     studioHeading: string;

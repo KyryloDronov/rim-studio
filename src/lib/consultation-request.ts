@@ -6,6 +6,7 @@ import {
   isConsultationRateLimitExceeded,
   recordConsultationFormSubmission,
 } from "@/lib/consultation-form-rate-limit";
+import { trackGaLead } from "@/lib/analytics/track";
 import { leadContentName } from "@/lib/meta/content-names";
 import { getMetaBrowserCookies } from "@/lib/meta/cookies";
 import { createMetaEventId } from "@/lib/meta/event-id";
@@ -93,7 +94,9 @@ export async function submitConsultationRequest(
       return { ok: false, reason: "server" };
     }
 
-    trackMetaLead(leadContentName(input.source), metaEventId);
+    const contentName = leadContentName(input.source);
+    trackMetaLead(contentName, metaEventId);
+    trackGaLead(contentName, metaEventId);
     recordConsultationFormSubmission();
     return { ok: true };
   } catch {

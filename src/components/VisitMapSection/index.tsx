@@ -12,6 +12,7 @@ import {
 } from "@/components/StudioMessengerLinks";
 import { STUDIO_EMAIL } from "@/content/studio-location";
 import { StudioDirectionsModal } from "@/components/StudioDirectionsModal";
+import { trackGaFindLocation } from "@/lib/analytics/track";
 import { trackMetaFindLocation } from "@/lib/meta/pixel";
 import { useConsultationPage } from "@/hooks/useConsultationPage";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -136,6 +137,7 @@ export function VisitMapSection() {
                     className={styles.addressTrigger}
                     onClick={() => {
                       trackMetaFindLocation("address-click");
+                      trackGaFindLocation("address-click");
                       setDirectionsOpen(true);
                     }}
                     aria-label={contactSheet.addressActionLabel}
@@ -222,6 +224,9 @@ export function VisitMapSection() {
                       placeholder={contactSheet.callbackPhonePlaceholder}
                       value={phone}
                       invalid={phoneInvalid}
+                      aria-describedby={
+                        phoneInvalid ? `${reactId}-phone-error` : undefined
+                      }
                       className={styles.formInput}
                       onChange={(event) => {
                         setPhone(event.target.value);
@@ -230,7 +235,11 @@ export function VisitMapSection() {
                     />
                   </PhoneInputMessengerRow>
                   {phoneInvalid ? (
-                    <p className={styles.formError} role="alert">
+                    <p
+                      id={`${reactId}-phone-error`}
+                      className={styles.formError}
+                      role="alert"
+                    >
                       {contactSheet.callbackPhoneRequired}
                     </p>
                   ) : null}

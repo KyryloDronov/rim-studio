@@ -11,11 +11,13 @@ type TextInputProps = Readonly<
 export function TextInput({
   invalid,
   className,
+  "aria-invalid": ariaInvalid,
   ...props
 }: TextInputProps) {
   return (
     <input
       {...props}
+      aria-invalid={ariaInvalid ?? (invalid ? true : undefined)}
       className={[
         styles.input,
         invalid ? styles.inputInvalid : "",

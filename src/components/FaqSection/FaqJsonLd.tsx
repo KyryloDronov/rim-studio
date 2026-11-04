@@ -1,4 +1,5 @@
 import type { ServiceFaqItem } from "@/content/service-faq";
+import { JsonLdScript } from "@/components/Seo/JsonLdScript";
 
 type FaqJsonLdProps = Readonly<{
   items: ReadonlyArray<ServiceFaqItem>;
@@ -20,10 +21,5 @@ export function FaqJsonLd({ items }: FaqJsonLdProps) {
     })),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLdScript data={schema} />;
 }

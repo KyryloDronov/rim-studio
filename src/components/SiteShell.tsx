@@ -9,17 +9,20 @@ import {
   ContactSheet,
   ContactSheetProvider,
 } from "@/components/ContactSheet";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Menu } from "@/components/Menu";
 import Preloader from "@/components/Preloader";
 import { ReadyProvider } from "@/components/ReadyProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { RouteTransition } from "@/components/RouteTransition";
 import { ConsultationProvider } from "@/components/Consultation/ConsultationContext";
+import { AnalyticsRouteListener } from "@/components/Analytics/AnalyticsRouteListener";
+import { Gtm } from "@/components/Analytics/Gtm";
+import { BooksyWidget } from "@/components/BooksyWidget";
 import { MetaPixel } from "@/components/Meta/MetaPixel";
-import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import { detectLocaleFromPath } from "@/i18n/paths";
 import { LOCALE_BCP47 } from "@/i18n/types";
-
 const FooterLazy = dynamic(
   () => import("@/components/Footer").then((m) => ({ default: m.Footer })),
   { ssr: true },
@@ -30,6 +33,7 @@ type SiteShellProps = Readonly<{
 }>;
 
 const PRELOADER_SEEN_KEY = "rim-studio:preloader-seen";
+export const MAIN_CONTENT_ID = "main-content";
 
 function readPreloaderSeen(): boolean {
   if (globalThis.window === undefined) return false;
@@ -49,18 +53,8 @@ function writePreloaderSeen(): void {
   }
 }
 
-/**
- * Persistent client shell. Mounted by the *root* `app/layout.tsx`, above
- * the `[lang]` dynamic segment, so its state (menu open/closed, preloader,
- * GSAP scroll bindings, motion layoutIds) survives locale switches and any
- * other soft-navigation. Locale itself is derived from `usePathname()` so
- * it stays in sync with the URL — the `LocaleProvider` re-renders, every
- * `useLocale()` consumer gets fresh dictionary strings, and that's it.
- */
-export function SiteShell({ children }: SiteShellProps) {
-  const pathname = usePathname() ?? "/";
-  const locale = useMemo(() => detectLocaleFromPath(pathname), [pathname]);
-
+function SiteChrome({ children }: SiteShellProps) {
+  const { t } = useLocale();
   const [decided, setDecided] = useState(false);
   const [showPreloader, setShowPreloader] = useState(false);
   /* Two-phase readiness — `contentVisible` flips first (page paints,
@@ -86,15 +80,6 @@ export function SiteShell({ children }: SiteShellProps) {
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  /* Keep <html lang> in sync with the URL after client-side navigation. */
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    const next = LOCALE_BCP47[locale];
-    if (document.documentElement.lang !== next) {
-      document.documentElement.lang = next;
-    }
-  }, [locale]);
 
   /* ~80 % through the mask reveal — un-hide the page so the hero's
      bg video starts painting under the still-dissolving mask. Mark
@@ -129,50 +114,88 @@ export function SiteShell({ children }: SiteShellProps) {
   }, []);
 
   return (
-    <LocaleProvider locale={locale}>
-      <ConsultationProvider>
+    <ConsultationProvider>
       <ContactSheetProvider>
+        <Gtm />
+        <AnalyticsRouteListener />
         <MetaPixel />
+        <BooksyWidget />
         <SmoothScroll>
-        <RouteTransition
-          introBootstrapped={contentVisible}
-          onIntroGate={setIntroReady}
-          onNavigationStart={handleMenuClose}
-        >
-        {decided && showPreloader && (
-          <Preloader
-            onContentVisible={handleContentVisible}
-            onAnimationsStart={handleAnimationsStart}
-            onComplete={handlePreloaderComplete}
-          />
-        )}
-        <Header
-          ready={contentVisible}
-          isMenuOpen={isMenuOpen}
-          onMenuToggle={handleMenuToggle}
-        />
-        <Menu isOpen={isMenuOpen} onClose={handleMenuClose} />
-        <ReadyProvider contentVisible={contentVisible} introReady={introReady}>
-          <div
-            style={{
-              visibility: contentVisible ? "visible" : "hidden",
-              pointerEvents: contentVisible ? "auto" : "none",
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              minHeight: "100%",
-            }}
-            aria-hidden={!contentVisible}
+          <RouteTransition
+            introBootstrapped={contentVisible}
+            onIntroGate={setIntroReady}
+            onNavigationStart={handleMenuClose}
           >
-            {children}
-            <FooterLazy ready={contentVisible} />
-          </div>
-        </ReadyProvider>
-        <ContactSheet />
-        </RouteTransition>
-      </SmoothScroll>
+            {decided && showPreloader && (
+              <Preloader
+                onContentVisible={handleContentVisible}
+                onAnimationsStart={handleAnimationsStart}
+                onComplete={handlePreloaderComplete}
+              />
+            )}
+            <a href={`#${MAIN_CONTENT_ID}`} className="skipLink">
+              {t.a11y.skipToContent}
+            </a>
+            <Header
+              ready={contentVisible}
+              isMenuOpen={isMenuOpen}
+              onMenuToggle={handleMenuToggle}
+            />
+            <Menu isOpen={isMenuOpen} onClose={handleMenuClose} />
+            <ReadyProvider
+              contentVisible={contentVisible}
+              introReady={introReady}
+            >
+              <div
+                style={{
+                  visibility: contentVisible ? "visible" : "hidden",
+                  pointerEvents: contentVisible ? "auto" : "none",
+                  flex: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  minHeight: "100%",
+                }}
+                aria-hidden={!contentVisible}
+              >
+                <main id={MAIN_CONTENT_ID} tabIndex={-1} style={{ flex: 1 }}>
+                  {children}
+                </main>
+                <FooterLazy ready={contentVisible} />
+              </div>
+            </ReadyProvider>
+            <ContactSheet />
+            <CookieConsent />
+          </RouteTransition>
+        </SmoothScroll>
       </ContactSheetProvider>
-      </ConsultationProvider>
+    </ConsultationProvider>
+  );
+}
+
+/**
+ * Persistent client shell. Mounted by the *root* `app/layout.tsx`, above
+ * the `[lang]` dynamic segment, so its state (menu open/closed, preloader,
+ * GSAP scroll bindings, motion layoutIds) survives locale switches and any
+ * other soft-navigation. Locale itself is derived from `usePathname()` so
+ * it stays in sync with the URL — the `LocaleProvider` re-renders, every
+ * `useLocale()` consumer gets fresh dictionary strings, and that's it.
+ */
+export function SiteShell({ children }: SiteShellProps) {
+  const pathname = usePathname() ?? "/";
+  const locale = useMemo(() => detectLocaleFromPath(pathname), [pathname]);
+
+  /* Keep <html lang> in sync with the URL after client-side navigation. */
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const next = LOCALE_BCP47[locale];
+    if (document.documentElement.lang !== next) {
+      document.documentElement.lang = next;
+    }
+  }, [locale]);
+
+  return (
+    <LocaleProvider locale={locale}>
+      <SiteChrome>{children}</SiteChrome>
     </LocaleProvider>
   );
 }
