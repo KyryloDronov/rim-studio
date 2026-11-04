@@ -164,7 +164,9 @@ function SiteChrome({ children }: SiteShellProps) {
               </div>
             </ReadyProvider>
             <ContactSheet />
-            <CookieConsent />
+            <CookieConsent
+              ready={decided && contentVisible && !showPreloader}
+            />
           </RouteTransition>
         </SmoothScroll>
       </ContactSheetProvider>

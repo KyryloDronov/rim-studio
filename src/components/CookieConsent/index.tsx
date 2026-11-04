@@ -11,18 +11,27 @@ import {
 
 import styles from "./style.module.css";
 
+type CookieConsentProps = Readonly<{
+  /** Wait for preloader / first paint before showing the notice. */
+  ready?: boolean;
+}>;
+
 /** Informational cookie notice — one confirm button; analytics always on. */
-export function CookieConsent() {
+export function CookieConsent({ ready = true }: CookieConsentProps) {
   const { locale, t } = useLocale();
   const copy = t.cookieConsent;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!ready) {
+      setVisible(false);
+      return;
+    }
     const frame = requestAnimationFrame(() => {
       setVisible(!hasAcknowledgedCookieNotice());
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [ready]);
 
   const confirm = useCallback(() => {
     acknowledgeCookieNotice();
