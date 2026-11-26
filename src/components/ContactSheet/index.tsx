@@ -1,7 +1,15 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { Mail, MapPin, Navigation, Phone, PhoneCall, X } from "lucide-react";
+import {
+  CreditCard,
+  Mail,
+  MapPin,
+  Navigation,
+  Phone,
+  PhoneCall,
+  X,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   useCallback,
@@ -485,8 +493,27 @@ export function ContactSheet() {
             </motion.section>
 
             <motion.section
-              className={styles.socialBlock}
+              className={styles.block}
               custom={6}
+              variants={blockMotion}
+              initial="hidden"
+              animate={panelVisible ? "visible" : "hidden"}
+              aria-labelledby={`${reactId}-payment`}
+            >
+              <div className={styles.blockIcon} aria-hidden>
+                <CreditCard strokeWidth={1.5} />
+              </div>
+              <div className={styles.blockBody}>
+                <h3 id={`${reactId}-payment`} className={styles.blockTitle}>
+                  {copy.paymentTitle}
+                </h3>
+                <p className={styles.blockText}>{copy.paymentValue}</p>
+              </div>
+            </motion.section>
+
+            <motion.section
+              className={styles.socialBlock}
+              custom={7}
               variants={blockMotion}
               initial="hidden"
               animate={panelVisible ? "visible" : "hidden"}

@@ -18,7 +18,10 @@ import { RouteTransition } from "@/components/RouteTransition";
 import { ConsultationProvider } from "@/components/Consultation/ConsultationContext";
 import { AnalyticsRouteListener } from "@/components/Analytics/AnalyticsRouteListener";
 import { Gtm } from "@/components/Analytics/Gtm";
-import { BooksyWidget } from "@/components/BooksyWidget";
+import {
+  BooksyProvider,
+  BooksyWidget,
+} from "@/components/BooksyWidget";
 import { MetaPixel } from "@/components/Meta/MetaPixel";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import { detectLocaleFromPath } from "@/i18n/paths";
@@ -116,6 +119,7 @@ function SiteChrome({ children }: SiteShellProps) {
   return (
     <ConsultationProvider>
       <ContactSheetProvider>
+        <BooksyProvider>
         <Gtm />
         <AnalyticsRouteListener />
         <MetaPixel />
@@ -169,6 +173,7 @@ function SiteChrome({ children }: SiteShellProps) {
             />
           </RouteTransition>
         </SmoothScroll>
+        </BooksyProvider>
       </ContactSheetProvider>
     </ConsultationProvider>
   );

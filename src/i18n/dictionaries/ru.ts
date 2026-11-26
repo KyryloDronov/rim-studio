@@ -739,6 +739,8 @@ export const ru: Dictionary = {
     callbackSuccessBody: "Мы перезвоним вам в ближайшее рабочее время.",
     socialTitle: "Соцсети",
     emailLabel: "Email",
+    paymentTitle: "Оплата",
+    paymentValue: "карта, наличные · Фактура VAT",
     whatsAppAriaLabel: "Написать нам в WhatsApp",
     instagramDmAriaLabel: "Написать в Instagram",
   },
@@ -747,6 +749,7 @@ export const ru: Dictionary = {
     introTitleStrong: "Стоимость наших услуг.",
     currencyDisclaimer:
       "* Цены в злотых (zł). Точная стоимость фиксируется после диагностики, до начала работ.",
+    paymentNote: "💳 Карта или наличные · 🧾 Фактура VAT",
     scrollHint: "Листайте таблицу вбок →",
     panels: {
       paint: {

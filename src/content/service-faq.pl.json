@@ -59,6 +59,11 @@
       "id": "wheelPainting-12",
       "question": "Ile czasu zajmie naprawa/malowanie?",
       "answer": "Podstawowo — [2–5] dni roboczych, w zależności od zakresu prac. Jeśli dodatkowo wykonywane jest diamentowe toczenie krawędzi, termin wydłuża się o [1–2] dni. Dokładny termin podajemy podczas diagnostyki i zapisujemy w zleceniu."
+    },
+    {
+      "id": "wheelPainting-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "wheelRepair": [
@@ -101,6 +106,11 @@
       "id": "wheelRepair-8",
       "question": "Jak długo trwa diagnostyka i kiedy poznam ostateczną cenę naprawy?",
       "answer": "Diagnostyka trwa [15–30 minut], a ostateczną cenę podajemy od razu po oględzinach — przed rozpoczęciem jakichkolwiek prac."
+    },
+    {
+      "id": "wheelRepair-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "tireMounting": [
@@ -128,6 +138,11 @@
       "id": "tireMounting-5",
       "question": "Co zrobić, jeśli po zdjęciu starej opony zostanie wykryte ukryte uszkodzenie felgi?",
       "answer": "Pokażemy uszkodzenie od razu i przedstawimy opcje — od naprawy kosmetycznej po pełną renowację, z osobną wyceną przed rozpoczęciem jakichkolwiek dodatkowych prac."
+    },
+    {
+      "id": "tireMounting-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "caliperPainting": [
@@ -180,6 +195,11 @@
       "id": "caliperPainting-10",
       "question": "Czy na malowanie zacisków jest gwarancja?",
       "answer": "Na malowanie proszkowe ze zdjęciem zacisków i pełnym przygotowaniem — tak, udzielamy gwarancji. Na malowanie bez demontażu gwarancja nie obowiązuje: bez pełnego rozebrania nie da się równie dobrze przygotować wszystkich powierzchni, a trwałość powłoki w tym przypadku silniej zależy od stanu zacisków i warunków eksploatacji."
+    },
+    {
+      "id": "caliperPainting-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "diamondCutting": [
@@ -202,6 +222,11 @@
       "id": "diamondCutting-4",
       "question": "Czy można ponownie przetoczyć felgę, jeśli krawędź z czasem straci blask?",
       "answer": "Tak, ponowne toczenie jest możliwe, dopóki pozostaje wystarczająca grubość metalu obrzeża."
+    },
+    {
+      "id": "diamondCutting-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "motorcycleWheelPainting": [
@@ -234,6 +259,11 @@
       "id": "motorcycleWheelPainting-6",
       "question": "Ile czasu zajmie malowanie felgi motocyklowej i części?",
       "answer": "Zwykle [2–4] dni robocze, w zależności od zakresu części."
+    },
+    {
+      "id": "motorcycleWheelPainting-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ],
   "tigWelding": [
@@ -276,6 +306,11 @@
       "id": "tigWelding-8",
       "question": "Czy można wysłać felgę kurierem, jeśli mieszkam w innym mieście?",
       "answer": "Tak, felgę można wysłać za pośrednictwem firmy transportowej. Po naprawie i kontroli jakości zapakujemy ją starannie i odeślemy z powrotem."
+    },
+    {
+      "id": "tigWelding-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
   ]
 }

@@ -47,6 +47,7 @@ import { SERVICE_HERO_BANNER_ICONS } from "@/content/service-hero-banner-icons";
 import {
   DEFAULT_HERO_BACKGROUND_VIDEO,
 } from "@/content/hero-background-videos";
+import { useBooksy } from "@/components/BooksyWidget";
 import { useConsultation } from "@/components/Consultation/ConsultationContext";
 import styles from "./style.module.css";
 
@@ -149,6 +150,11 @@ type HeroProps = Readonly<{
   scrollTargetSectionId?: string;
   /** Consultation modal copy context (home vs service landing). */
   consultationSource?: ConsultationSourceId;
+  /**
+   * Service landings: primary banner CTA opens Booksy booking
+   * (same as FAB «Zarezerwuj»), keeping the existing button label.
+   */
+  primaryCtaOpensBooksy?: boolean;
 }>;
 
 export function Hero({
@@ -158,6 +164,7 @@ export function Hero({
   backgroundVideoSrc = DEFAULT_HERO_BACKGROUND_VIDEO,
   scrollTargetSectionId = PRICING_SECTION_ID,
   consultationSource = "home",
+  primaryCtaOpensBooksy = false,
 }: HeroProps) {
   const { t } = useLocale();
   const { hero } = t;
@@ -195,9 +202,17 @@ export function Hero({
   }, [lenis, prefersReducedMotion, scrollTargetSectionId]);
 
   const { openConsultation, consultationOpen } = useConsultation();
+  const { openBooksy, booksyReady } = useBooksy();
   const openConsultationModal = useCallback(() => {
     openConsultation(consultationSource);
   }, [consultationSource, openConsultation]);
+  const openPrimaryCta = useCallback(() => {
+    if (primaryCtaOpensBooksy) {
+      openBooksy();
+      return;
+    }
+    openConsultationModal();
+  }, [openBooksy, openConsultationModal, primaryCtaOpensBooksy]);
 
   /* ---------- Background video --------------------------------------- */
 
@@ -566,7 +581,8 @@ export function Hero({
                     expandFromIcon
                     expandWhen={ctaPillExpand}
                     icon={<CalendarClock strokeWidth={1.75} />}
-                    onClick={openConsultationModal}
+                    onClick={openPrimaryCta}
+                    disabled={primaryCtaOpensBooksy && !booksyReady}
                   >
                     {pageBanner.ctaPrimary.label}
                   </Button>

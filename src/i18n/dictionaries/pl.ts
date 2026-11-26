@@ -734,6 +734,8 @@ export const pl: Dictionary = {
     callbackSuccessBody: "Oddzwonimy w najbliższym czasie roboczym.",
     socialTitle: "Social media",
     emailLabel: "Email",
+    paymentTitle: "Płatność",
+    paymentValue: "karta, gotówka · Faktura VAT",
     whatsAppAriaLabel: "Napisz do nas na WhatsApp",
     instagramDmAriaLabel: "Wyślij wiadomość na Instagramie",
   },
@@ -742,6 +744,7 @@ export const pl: Dictionary = {
     introTitleStrong: "Koszt naszych usług.",
     currencyDisclaimer:
       "* Ceny w złotych (zł). Dokładną kwotę ustalamy po diagnostyce — przed rozpoczęciem prac.",
+    paymentNote: "💳 Karta lub gotówka · 🧾 Faktura VAT",
     scrollHint: "Przewiń tabelę w poziomie →",
     panels: {
       paint: {

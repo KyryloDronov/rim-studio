@@ -216,6 +216,7 @@ export function PricingSection({ featuredTab = "paint" }: PricingSectionProps) {
               data={activePanel.table}
               panelKey={activeTab}
               currencyDisclaimer={pricing.currencyDisclaimer}
+              paymentNote={pricing.paymentNote}
               scrollHint={pricing.scrollHint}
               enterDelay={tableEnterDelay}
               className={styles.tableArea}

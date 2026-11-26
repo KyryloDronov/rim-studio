@@ -1,7 +1,9 @@
 "use client";
 
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "motion/react";
+import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useId, useMemo, useRef } from "react";
 import { runFooterScrollReveal, splitClaimRuns } from "@/animations";
 import { LazyAmbientVideo } from "@/components/LazyAmbientVideo";
@@ -221,6 +223,7 @@ type FooterProps = Readonly<{
 
 export function Footer({ ready = true }: FooterProps) {
   const { locale, t } = useLocale();
+  const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
 
   const rootRef = useRef<HTMLElement>(null);
@@ -237,17 +240,19 @@ export function Footer({ ready = true }: FooterProps) {
     [reactId, t.footer.claimRuns],
   );
 
-  /* Reveal-on-scroll. Mirrors the iyo footer — multiple sub-targets driven
-     from one ScrollTrigger so the staggered delays line up consistently. */
+  /* Reveal-on-scroll — paused timelines + onEnter (same pattern as
+     Showcase/Benefits). Re-arm on locale/claim copy changes. */
   useEffect(() => {
     if (globalThis.window === undefined) return;
     if (!ready) return;
     const root = rootRef.current;
     if (!root) return;
 
+    let syncCleanup: (() => void) | undefined;
     const ctx = gsap.context(() => {
-      runFooterScrollReveal(
+      syncCleanup = runFooterScrollReveal(
         {
+          rootEl: root,
           topEl: topRef.current,
           bottomEl: bottomRef.current,
           studioLinks: studioLinksRef.current,
@@ -264,9 +269,10 @@ export function Footer({ ready = true }: FooterProps) {
       );
     }, root);
 
-    return () => ctx.revert();
-    // The claim text is locale-dependent — re-arming the timeline on locale
-    // change keeps the new words in sync with the GSAP selector.
+    return () => {
+      syncCleanup?.();
+      ctx.revert();
+    };
   }, [
     ready,
     prefersReducedMotion,
@@ -274,6 +280,22 @@ export function Footer({ ready = true }: FooterProps) {
     t.footer.claimRuns,
     t.footer.serviceItems,
   ]);
+
+  /* Footer stays mounted across soft navigations — page height changes,
+     so ScrollTrigger must re-measure or reveals never fire. */
+  useEffect(() => {
+    if (!ready || globalThis.window === undefined) return;
+    const sync = () => ScrollTrigger.refresh();
+    const raf = requestAnimationFrame(() => {
+      sync();
+      requestAnimationFrame(sync);
+    });
+    const t = window.setTimeout(sync, 350);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+  }, [pathname, ready]);
 
   const linkLabels: FooterLinkLabels = {
     ...t.footer.studioLinks,

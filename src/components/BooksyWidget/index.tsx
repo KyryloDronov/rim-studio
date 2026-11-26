@@ -2,11 +2,14 @@
 
 import { CalendarDays } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useBooksy } from "@/components/BooksyWidget/BooksyContext";
 import { trackGaBooksyOpen } from "@/lib/analytics/track";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { lockScroll } from "@/lib/scrollLock";
 
 import styles from "./style.module.css";
+
+export { BooksyProvider, useBooksy } from "@/components/BooksyWidget/BooksyContext";
 
 const BOOKSY_WIDGET_ID =
   process.env.NEXT_PUBLIC_BOOKSY_WIDGET_ID?.trim() || "364393";
@@ -76,6 +79,7 @@ function wireOverlay(overlay: HTMLElement): void {
  */
 export function BooksyWidget() {
   const { locale } = useLocale();
+  const { registerBooksyOpen } = useBooksy();
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const releaseScrollRef = useRef<(() => void) | undefined>(undefined);
@@ -176,6 +180,11 @@ export function BooksyWidget() {
     );
     button?.click();
   }, []);
+
+  useEffect(() => {
+    registerBooksyOpen(openBooksy, ready);
+    return () => registerBooksyOpen(null, false);
+  }, [openBooksy, ready, registerBooksyOpen]);
 
   return (
     <>

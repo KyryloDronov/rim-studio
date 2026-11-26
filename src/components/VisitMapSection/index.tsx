@@ -1,6 +1,13 @@
 "use client";
 
-import { ChevronRight, Mail, MapPin, Phone, PhoneCall } from "lucide-react";
+import {
+  ChevronRight,
+  CreditCard,
+  Mail,
+  MapPin,
+  Phone,
+  PhoneCall,
+} from "lucide-react";
 import { useInView } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
@@ -181,6 +188,16 @@ export function VisitMapSection() {
                   >
                     {STUDIO_EMAIL}
                   </a>
+                </div>
+              </div>
+
+              <div className={styles.infoRow}>
+                <span className={styles.infoIcon} aria-hidden>
+                  <CreditCard strokeWidth={1.5} />
+                </span>
+                <div>
+                  <p className={styles.infoLabel}>{contactSheet.paymentTitle}</p>
+                  <p className={styles.infoText}>{contactSheet.paymentValue}</p>
                 </div>
               </div>
 

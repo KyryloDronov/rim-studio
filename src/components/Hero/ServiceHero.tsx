@@ -28,6 +28,7 @@ export function ServiceHero({ pageKey }: ServiceHeroProps) {
       sectionNavItems={sectionNavItems}
       serviceBanner={copy.banner}
       consultationSource={pageKey}
+      primaryCtaOpensBooksy
       backgroundVideoSrc={backgroundVideoSrc}
       headline={
         copy.banner

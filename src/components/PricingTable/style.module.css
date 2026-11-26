@@ -233,6 +233,15 @@
   margin-top: clamp(0.75rem, 1.6vh, 1rem);
 }
 
+.paymentNote {
+  margin: 0 0 0.15rem;
+  font-size: clamp(0.84rem, 1.35vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.88);
+}
+
 .footnote {
   margin: 0;
   font-size: clamp(0.78rem, 1.3vw, 0.88rem);

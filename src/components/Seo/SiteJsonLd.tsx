@@ -90,6 +90,7 @@ export function SiteJsonLd({ locale }: SiteJsonLdProps) {
     ],
     priceRange: "$$",
     currenciesAccepted: "PLN",
+    paymentAccepted: "Cash, Credit Card, Debit Card",
     parentOrganization: { "@id": organizationId },
     sameAs: [STUDIO_SOCIAL.instagram, STUDIO_SOCIAL.facebook],
     inLanguage: LOCALE_BCP47[locale],

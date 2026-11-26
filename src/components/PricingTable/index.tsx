@@ -25,6 +25,7 @@ type PricingTableProps = Readonly<{
   scrollClassName?: string;
   scrollHint?: string;
   currencyDisclaimer?: string;
+  paymentNote?: string;
   /** Delay before header / row cascade (sync with bg blur reveal). */
   enterDelay?: number;
   /** Fires when header + row cascade has finished. */
@@ -91,6 +92,7 @@ export function PricingTable({
   scrollClassName,
   scrollHint,
   currencyDisclaimer,
+  paymentNote,
   enterDelay = 0,
   onEnterComplete,
 }: PricingTableProps) {
@@ -210,8 +212,11 @@ export function PricingTable({
             ))}
           </ul>
         ) : null}
-        {(data.footnote || currencyDisclaimer) && (
+        {(data.footnote || currencyDisclaimer || paymentNote) && (
           <div className={styles.footnotes}>
+            {paymentNote ? (
+              <p className={styles.paymentNote}>{paymentNote}</p>
+            ) : null}
             {data.footnote ? (
               <p className={styles.footnote}>{data.footnote}</p>
             ) : null}

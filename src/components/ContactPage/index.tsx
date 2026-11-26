@@ -2,6 +2,7 @@
 
 import {
   Clock,
+  CreditCard,
   Mail,
   MapPin,
   Navigation,
@@ -214,6 +215,16 @@ export function ContactPageSection() {
                 <div>
                   <p className={styles.infoLabel}>{visit.hoursLabel}</p>
                   <p className={styles.infoText}>{visit.hoursValue}</p>
+                </div>
+              </li>
+
+              <li className={styles.infoItem}>
+                <span className={styles.infoIcon} aria-hidden>
+                  <CreditCard strokeWidth={1.5} />
+                </span>
+                <div>
+                  <p className={styles.infoLabel}>{sheet.paymentTitle}</p>
+                  <p className={styles.infoText}>{sheet.paymentValue}</p>
                 </div>
               </li>
             </ul>

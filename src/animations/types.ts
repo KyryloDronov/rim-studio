@@ -58,6 +58,7 @@ export type LoyaltyRevealClassNames = Readonly<{
 
 /** Element refs the footer timeline wires for column link staggers. */
 export type FooterScrollRefs = Readonly<{
+  rootEl: HTMLElement | null;
   topEl: HTMLElement | null;
   bottomEl: HTMLElement | null;
   studioLinks: HTMLDivElement | null;

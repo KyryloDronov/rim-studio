@@ -248,6 +248,8 @@ export type Dictionary = Readonly<{
     introTitleStrong: string;
     /** Shown as * footnote under every pricing table. */
     currencyDisclaimer: string;
+    /** Payment methods line under the pricing table. */
+    paymentNote: string;
     scrollHint: string;
     panels: Readonly<
       Record<
@@ -591,6 +593,9 @@ export type Dictionary = Readonly<{
     callbackSuccessBody: string;
     socialTitle: string;
     emailLabel: string;
+    /** Contacts block — payment methods. */
+    paymentTitle: string;
+    paymentValue: string;
     whatsAppAriaLabel: string;
     instagramDmAriaLabel: string;
   }>;
