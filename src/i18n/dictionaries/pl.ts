@@ -1474,14 +1474,14 @@ export const pl: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Zniżka na pierwszą wizytę",
     carouselAriaLabel: "Zniżka na pierwszą wizytę Rim Studio",
-    title: "Poznaj Rim Studio — 20% mniej na dowolną usługę",
+    title: "Poznaj Rim Studio — 10% mniej na dowolną usługę",
     body:
       "Pierwszy raz zawsze trudno oddać felgi nowemu fachowcu. Dlatego na start — zniżka: oceń jakość i zdecyduj, czy zostajesz z nami.",
     validityNote: "Promocja obowiązuje do 31 grudnia 2026 r.",
     card: {
       brand: "Rim Studio",
       badge: "Pierwsza wizyta",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "zniżki na dowolną usługę",
       validUntil: "do 31.12.2026",
       audienceLabel: "Dla kogo",

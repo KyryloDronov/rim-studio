@@ -1479,14 +1479,14 @@ export const ru: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Скидка на первый визит",
     carouselAriaLabel: "Скидка на первый визит Rim Studio",
-    title: "Знакомство с Rim Studio — минус 20% на любую услугу",
+    title: "Знакомство с Rim Studio — минус 10% на любую услугу",
     body:
       "Первый раз всегда страшно доверять диски новому мастеру. Поэтому знакомство — со скидкой: оцените качество и решите, остаться ли с нами.",
     validityNote: "Акция действует до 31 декабря 2026 года.",
     card: {
       brand: "Rim Studio",
       badge: "Первый визит",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "скидка на любую услугу",
       validUntil: "до 31.12.2026",
       audienceLabel: "Для кого",

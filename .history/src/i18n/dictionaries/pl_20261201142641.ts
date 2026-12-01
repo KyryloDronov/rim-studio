@@ -18,6 +18,18 @@ export const pl: Dictionary = {
     close: "Zamknij",
     contact: "Skontaktuj się",
   },
+  a11y: {
+    skipToContent: "Przejdź do treści",
+    homeLink: "Rim Studio — strona główna",
+    languageGroup: "Wybór języka",
+    switchToLanguage: "Przełącz na {language}",
+  },
+  cookieConsent: {
+    message:
+      "Ta strona używa plików cookie, aby działać poprawnie oraz analizować ruch i skuteczność reklam. Kontynuując przeglądanie, wyrażasz na to zgodę.",
+    confirm: "Rozumiem",
+    privacy: "Polityka prywatności",
+  },
   menu: {
     servicesHeading: "Usługi",
     studioHeading: "Studio",
@@ -372,7 +384,7 @@ export const pl: Dictionary = {
           title: "1. Administrator danych",
           paragraphs: [
             "Administratorem danych osobowych (RODO) jest {{companyName}}, adres: {{registeredAddress}}, e-mail: {{email}}, telefon: {{phone}}.",
-            "W sprawach ochrony danych pisz na {{email}}. Dane rejestrowe (NIP {{nip}}, KRS {{krs}}, REGON {{regon}}) są dostępne na żądanie.",
+            "W sprawach ochrony danych pisz na {{email}}. Dane rejestrowe: NIP {{nip}} (VAT UE {{vatUe}}), KRS {{krs}}.",
           ],
         },
         {
@@ -433,7 +445,7 @@ export const pl: Dictionary = {
           id: "cookies",
           title: "8. Cookies",
           paragraphs: [
-            "Strona może używać niezbędnych cookies (język, sesja). Po podłączeniu analityki zaktualizujemy ten rozdział i — jeśli trzeba — poprosimy o zgodę.",
+            "Strona używa cookies niezbędnych do działania (język, sesja) oraz cookies analitycznych i marketingowych (m.in. Meta Pixel, Google Analytics 4, Google Tag Manager, Google Ads). Informujemy o tym w banerze cookies. Szczegóły: https://policies.google.com/privacy",
           ],
         },
         {
@@ -722,6 +734,8 @@ export const pl: Dictionary = {
     callbackSuccessBody: "Oddzwonimy w najbliższym czasie roboczym.",
     socialTitle: "Social media",
     emailLabel: "Email",
+    paymentTitle: "Płatność",
+    paymentValue: "karta, gotówka · Faktura VAT",
     whatsAppAriaLabel: "Napisz do nas na WhatsApp",
     instagramDmAriaLabel: "Wyślij wiadomość na Instagramie",
   },
@@ -730,6 +744,7 @@ export const pl: Dictionary = {
     introTitleStrong: "Koszt naszych usług.",
     currencyDisclaimer:
       "* Ceny w złotych (zł). Dokładną kwotę ustalamy po diagnostyce — przed rozpoczęciem prac.",
+    paymentNote: "💳 Karta lub gotówka · 🧾 Faktura VAT",
     scrollHint: "Przewiń tabelę w poziomie →",
     panels: {
       paint: {
@@ -995,7 +1010,7 @@ export const pl: Dictionary = {
             },
           ],
           footnote:
-            "* Opony run-flat i niskoprofilowe: dopłata +10 zł za 1 koło.",
+            "* Opony run-flat i niskoprofilowe: dopłata +20 zł za 1 koło.",
         },
       },
       caliper: {
@@ -1459,14 +1474,14 @@ export const pl: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Zniżka na pierwszą wizytę",
     carouselAriaLabel: "Zniżka na pierwszą wizytę Rim Studio",
-    title: "Poznaj Rim Studio — 20% mniej na dowolną usługę",
+    title: "Poznaj Rim Studio — 10% mniej na dowolną usługę",
     body:
       "Pierwszy raz zawsze trudno oddać felgi nowemu fachowcu. Dlatego na start — zniżka: oceń jakość i zdecyduj, czy zostajesz z nami.",
     validityNote: "Promocja obowiązuje do 31 grudnia 2026 r.",
     card: {
       brand: "Rim Studio",
       badge: "Pierwsza wizyta",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "zniżki na dowolną usługę",
       validUntil: "do 31.12.2026",
       audienceLabel: "Dla kogo",
@@ -1502,36 +1517,51 @@ export const pl: Dictionary = {
     counterAriaLabel: "Opinia {current} z {total}",
     items: [
       {
-        id: "anna-k",
-        quote:
-          "Zleciliśmy lakierowanie kompletu R19 — kolor trafiony za pierwszym razem, termin jak obiecany. Felgi wyglądają jak nowe, bez smug i różnic w odcieniu.",
-        author: "Anna Kowalska",
-        role: "BMW X5, Warszawa",
-        initials: "AK",
+        id: "reda-yassine",
+        quote: "Świetna obsługa, gorąco polecam.",
+        author: "Reda Yassine",
+        role: "Opinia Google · 5★",
+        initials: "RY",
       },
       {
-        id: "mikhail-n",
+        id: "dariya-kutsak",
         quote:
-          "Po uderzeniu w krawężnik odzyskali geometrię i polakierowali komplet — widać, że profesjonaliści. Auto na czas, bez niespodzianek w cenie.",
-        author: "Michał Nowak",
-        role: "Mercedes C-Class",
-        initials: "MN",
+          "Dobrali i zamontowali dystanse do mojego auta. Bardzo mili faceci, wszystkim polecam.",
+        author: "Dariya Kutsak",
+        role: "Opinia Google · 5★",
+        initials: "DK",
       },
       {
-        id: "olga-w",
+        id: "roma-tkachuk",
         quote:
-          "Robiliśmy toczenie diamentowe i lakier zacisków — połysk równy, przejścia czyste. Miło, że można wysłać zdjęcia i od razu dostać jasną wycenę.",
-        author: "Olga Wiśniewska",
-        role: "Audi A6",
-        initials: "OW",
+          "Miałem wibrację na kierownicy, byłem już w 3 wulkanizacjach — nikt nie dał rady. Tutaj panowie znaleźli problem, wyprostowali felgi i jest spokój. Polecam.",
+        author: "Roma Tkachuk",
+        role: "Opinia Google · 5★",
+        initials: "RT",
       },
       {
-        id: "tomasz-l",
+        id: "jakub-nowak",
         quote:
-          "Sezonowa wymiana opon poszła szybko, felg nie porysowano. Przechowywanie kół wygodne — nie trzeba ciągnąć kompletu po mieszkaniu między sezonami.",
-        author: "Tomasz Lewandowski",
-        role: "VW Tiguan",
-        initials: "TL",
+          "Dziękuję za szybką i profesjonalną obsługę. Pierwszy raz ktoś tak dokładnie usunął resztki kleju po ciężarkach z moich felg. Polecam!",
+        author: "Jakub Nowak",
+        role: "Opinia Google · 5★",
+        initials: "JN",
+      },
+      {
+        id: "adam-gronowski",
+        quote:
+          "Dzisiaj byłem pierwszy raz i jestem bardzo zadowolony. Bardzo miła pani właścicielka, przyjęli od ręki, naprawa koła szybko i sprawnie, atrakcyjna cena. W trakcie naprawy miło pogadałem z synem właścicieli — gorąco polecam tę firmę!",
+        author: "Adam Gronowski",
+        role: "Opinia Google · 5★",
+        initials: "AG",
+      },
+      {
+        id: "vladislav-los",
+        quote:
+          "Był problem z biciem na określonych prędkościach. Panowie sprawdzili koła — okazało się, że felgi były krzywe. Naprawili wszystkie usterki szybko i solidnie, za uczciwą cenę. Polecam.",
+        author: "Vladislav Los'",
+        role: "Opinia Google · 5★",
+        initials: "VL",
       },
     ],
   },

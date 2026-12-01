@@ -18,6 +18,18 @@ export const ru: Dictionary = {
     close: "Закрыть",
     contact: "Связаться с нами",
   },
+  a11y: {
+    skipToContent: "Перейти к содержимому",
+    homeLink: "Rim Studio — главная",
+    languageGroup: "Выбор языка",
+    switchToLanguage: "Переключить на {language}",
+  },
+  cookieConsent: {
+    message:
+      "Этот сайт использует файлы cookie для корректной работы, анализа посещаемости и эффективности рекламы. Продолжая просмотр, вы соглашаетесь с этим.",
+    confirm: "Понятно",
+    privacy: "Политика конфиденциальности",
+  },
   menu: {
     servicesHeading: "Услуги",
     studioHeading: "Студия",
@@ -374,7 +386,7 @@ export const ru: Dictionary = {
           title: "1. Администратор данных",
           paragraphs: [
             "Администратором персональных данных (в понимании RODO / GDPR) является {{companyName}}, адрес: {{registeredAddress}}, e-mail: {{email}}, телефон: {{phone}}.",
-            "По вопросам обработки данных пишите на {{email}}. Реквизиты компании (NIP {{nip}}, KRS {{krs}}, REGON {{regon}}) указаны в документах компании и могут быть уточнены по запросу.",
+            "По вопросам обработки данных пишите на {{email}}. Реквизиты: NIP {{nip}} (VAT UE {{vatUe}}), KRS {{krs}}.",
           ],
         },
         {
@@ -439,7 +451,7 @@ export const ru: Dictionary = {
           id: "cookies",
           title: "8. Cookies и аналитика",
           paragraphs: [
-            "Сайт может использовать необходимые cookies для работы (язык, сессия). Если мы подключим аналитику (например, Google Analytics), обновим этот раздел и — при необходимости — запросим согласие через баннер cookies.",
+            "Сайт использует необходимые cookies (язык, сессия), а также аналитические и маркетинговые cookies (в т.ч. Meta Pixel, Google Analytics 4, Google Tag Manager, Google Ads). Об этом сообщается в баннере cookies. Подробнее: https://policies.google.com/privacy",
           ],
         },
         {
@@ -727,6 +739,8 @@ export const ru: Dictionary = {
     callbackSuccessBody: "Мы перезвоним вам в ближайшее рабочее время.",
     socialTitle: "Соцсети",
     emailLabel: "Email",
+    paymentTitle: "Оплата",
+    paymentValue: "карта, наличные · Фактура VAT",
     whatsAppAriaLabel: "Написать нам в WhatsApp",
     instagramDmAriaLabel: "Написать в Instagram",
   },
@@ -735,6 +749,7 @@ export const ru: Dictionary = {
     introTitleStrong: "Стоимость наших услуг.",
     currencyDisclaimer:
       "* Цены в злотых (zł). Точная стоимость фиксируется после диагностики, до начала работ.",
+    paymentNote: "💳 Карта или наличные · 🧾 Фактура VAT",
     scrollHint: "Листайте таблицу вбок →",
     panels: {
       paint: {
@@ -1000,7 +1015,7 @@ export const ru: Dictionary = {
             },
           ],
           footnote:
-            "* Шины Run-flat и низкопрофильные: +10 zł за 1 колесо.",
+            "* Шины Run-flat и низкопрофильные: +20 zł за 1 колесо.",
         },
       },
       caliper: {
@@ -1464,14 +1479,14 @@ export const ru: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Скидка на первый визит",
     carouselAriaLabel: "Скидка на первый визит Rim Studio",
-    title: "Знакомство с Rim Studio — минус 20% на любую услугу",
+    title: "Знакомство с Rim Studio — минус 10% на любую услугу",
     body:
       "Первый раз всегда страшно доверять диски новому мастеру. Поэтому знакомство — со скидкой: оцените качество и решите, остаться ли с нами.",
     validityNote: "Акция действует до 31 декабря 2026 года.",
     card: {
       brand: "Rim Studio",
       badge: "Первый визит",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "скидка на любую услугу",
       validUntil: "до 31.12.2026",
       audienceLabel: "Для кого",
@@ -1507,36 +1522,51 @@ export const ru: Dictionary = {
     counterAriaLabel: "Отзыв {current} из {total}",
     items: [
       {
-        id: "anna-k",
-        quote:
-          "Обратились за покраской комплекта R19 — цвет попали с первого раза, сроки как обещали. Диски выглядят как новые, без подтёков и разницы по оттенку.",
-        author: "Анна Коваль",
-        role: "BMW X5, Варшава",
-        initials: "АК",
+        id: "reda-yassine",
+        quote: "Отличный сервис, очень рекомендую.",
+        author: "Reda Yassine",
+        role: "Отзыв Google · 5★",
+        initials: "RY",
       },
       {
-        id: "mikhail-n",
+        id: "dariya-kutsak",
         quote:
-          "После удара о бордюр восстановили геометрию и покрасили комплект — видно, что профессионалы. Машину забрали в срок, без сюрпризов по цене.",
-        author: "Михаил Новак",
-        role: "Mercedes C-Class",
-        initials: "МН",
+          "Подобрали и установили проставки на мой автомобиль. Очень приятные ребята, всем рекомендую.",
+        author: "Дария Куцак",
+        role: "Отзыв Google · 5★",
+        initials: "ДК",
       },
       {
-        id: "olga-w",
+        id: "roma-tkachuk",
         quote:
-          "Делали алмазную проточку и покраску суппортов — блеск ровный, переходы аккуратные. Приятно, что можно прислать фото и сразу получить понятную оценку.",
-        author: "Ольга Вишневская",
-        role: "Audi A6",
-        initials: "ОВ",
+          "У меня была вибрация на руле, был уже в 3 шиномонтажах — никто не справился. Здесь ребята нашли проблему, выровняли диски, и всё спокойно. Рекомендую.",
+        author: "Рома Ткачук",
+        role: "Отзыв Google · 5★",
+        initials: "РТ",
       },
       {
-        id: "tomasz-l",
+        id: "jakub-nowak",
         quote:
-          "Сезонный шиномонтаж прошёл быстро, диски не поцарапали. Хранение колёс удобное — не нужно таскать комплект по квартире между сезонами.",
-        author: "Tomasz Lewandowski",
-        role: "VW Tiguan",
-        initials: "TL",
+          "Спасибо за быстрое и профессиональное обслуживание. Впервые кто-то так тщательно убрал остатки клея после грузиков с моих дисков. Рекомендую!",
+        author: "Jakub Nowak",
+        role: "Отзыв Google · 5★",
+        initials: "JN",
+      },
+      {
+        id: "adam-gronowski",
+        quote:
+          "Был сегодня впервые — очень доволен. Приняли сразу, ремонт колеса быстро и аккуратно, цена адекватная. Заодно приятно поговорили с сыном владельцев. Горячо рекомендую!",
+        author: "Adam Gronowski",
+        role: "Отзыв Google · 5★",
+        initials: "AG",
+      },
+      {
+        id: "vladislav-los",
+        quote:
+          "Была проблема с биением на определённых скоростях. Ребята проверили колёса — оказалось, диски были кривые. Исправили все дефекты быстро и качественно, за адекватный прайс. Рекомендую.",
+        author: "Vladislav Los'",
+        role: "Отзыв Google · 5★",
+        initials: "VL",
       },
     ],
   },
