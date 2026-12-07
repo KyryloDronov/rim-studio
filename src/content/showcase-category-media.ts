@@ -18,6 +18,11 @@ export const SHOWCASE_CATEGORY_MEDIA = {
     video: "/video/wheel-repair.mp4",
     videoReverse: "/video/wheel-repair.reverse.mp4",
   },
+  wheelStraightening: {
+    image: "/video/wheel-repair.poster.jpg",
+    video: "/video/wheel-repair.mp4",
+    videoReverse: "/video/wheel-repair.reverse.mp4",
+  },
   diamondCutting: {
     image: "/video/diamond-cutting.poster.jpg",
     video: "/video/diamond-cutting.mp4",

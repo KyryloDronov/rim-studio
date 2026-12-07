@@ -34,6 +34,12 @@ export const MENU_SERVICE_LINKS: ReadonlyArray<
     pricingTab: "repair",
   },
   {
+    href: "/services/wheel-straightening",
+    menuKey: "wheelStraightening",
+    pageKey: "wheelStraightening",
+    pricingTab: "repair",
+  },
+  {
     href: "/services/caliper-painting",
     menuKey: "caliperPainting",
     pageKey: "caliperPainting",

@@ -26,9 +26,8 @@ export const ru: Dictionary = {
   },
   cookieConsent: {
     message:
-      "Мы используем cookies Meta Pixel для аналитики и рекламы. Вы можете принять или отклонить маркетинговые cookies.",
-    accept: "Принять",
-    reject: "Отклонить",
+      "Этот сайт использует файлы cookie для корректной работы, анализа посещаемости и эффективности рекламы. Продолжая просмотр, вы соглашаетесь с этим.",
+    confirm: "Понятно",
     privacy: "Политика конфиденциальности",
   },
   menu: {
@@ -37,6 +36,7 @@ export const ru: Dictionary = {
     services: {
       wheelPainting: "Покраска дисков",
       wheelRepair: "Ремонт дисков",
+      wheelStraightening: "Правка дисков",
       diamondCutting: "Алмазная шлифовка дисков",
       tireMounting: "Шиномонтаж",
       caliperPainting: "Покраска суппортов",
@@ -140,6 +140,51 @@ export const ru: Dictionary = {
             },
           ],
           ctaPrimary: { label: "Записаться на диагностику" },
+        },
+      },
+      wheelStraightening: {
+        title: "Правка дисков",
+        lead:
+          "Кривой диск после ямы или бордюра? Проверим биение и выправим литой или стальной диск. Без очередей. Говорим по-русски.",
+        banner: {
+          layout: "tiles",
+          titleLines: [
+            { text: "Правка дисков" },
+            { text: "Варшава — от 100 zł", accent: true },
+          ],
+          ledeParts: [
+            {
+              text: "Проверим биение и выправим литой или стальной диск. ",
+            },
+            { text: "Говорим по-русски.", accent: true },
+          ],
+          highlights: [
+            {
+              id: "from-price",
+              icon: "circleDot",
+              title: "От 100 zł",
+              subtitle: "За диск, после диагностики",
+            },
+            {
+              id: "steel-alu",
+              icon: "wrench",
+              title: "Литые и стальные",
+              subtitle: "Правим оба типа дисков",
+            },
+            {
+              id: "speed",
+              icon: "clock",
+              title: "1–3 дня",
+              subtitle: "Часто быстрее",
+            },
+            {
+              id: "warranty",
+              icon: "shieldCheck",
+              title: "Гарантия до 12 мес.",
+              subtitle: "На выполненную услугу",
+            },
+          ],
+          ctaPrimary: { label: "Записаться" },
         },
       },
       diamondCutting: {
@@ -387,7 +432,7 @@ export const ru: Dictionary = {
           title: "1. Администратор данных",
           paragraphs: [
             "Администратором персональных данных (в понимании RODO / GDPR) является {{companyName}}, адрес: {{registeredAddress}}, e-mail: {{email}}, телефон: {{phone}}.",
-            "По вопросам обработки данных пишите на {{email}}. Реквизиты компании (NIP {{nip}}, KRS {{krs}}, REGON {{regon}}) указаны в документах компании и могут быть уточнены по запросу.",
+            "По вопросам обработки данных пишите на {{email}}. Реквизиты: NIP {{nip}} (VAT UE {{vatUe}}), KRS {{krs}}.",
           ],
         },
         {
@@ -452,7 +497,7 @@ export const ru: Dictionary = {
           id: "cookies",
           title: "8. Cookies и аналитика",
           paragraphs: [
-            "Сайт использует необходимые cookies (язык, сессия). Маркетинговые cookies Meta Pixel включаются только после вашего согласия в баннере cookies.",
+            "Сайт использует необходимые cookies (язык, сессия), а также аналитические и маркетинговые cookies (в т.ч. Meta Pixel, Google Analytics 4, Google Tag Manager, Google Ads). Об этом сообщается в баннере cookies. Подробнее: https://policies.google.com/privacy",
           ],
         },
         {
@@ -644,6 +689,10 @@ export const ru: Dictionary = {
           body:
             "Оценим повреждения и предложим вариант ремонта с понятным сроком и ценой.",
         },
+        wheelStraightening: {
+          body:
+            "Проверим биение диска, оценим правку и согласуем удобное время визита.",
+        },
         diamondCutting: {
           body:
             "Подскажем по алмазной проточке, сочетанию с покраской и срокам работ.",
@@ -740,6 +789,8 @@ export const ru: Dictionary = {
     callbackSuccessBody: "Мы перезвоним вам в ближайшее рабочее время.",
     socialTitle: "Соцсети",
     emailLabel: "Email",
+    paymentTitle: "Оплата",
+    paymentValue: "карта, наличные · Фактура VAT",
     whatsAppAriaLabel: "Написать нам в WhatsApp",
     instagramDmAriaLabel: "Написать в Instagram",
   },
@@ -748,6 +799,7 @@ export const ru: Dictionary = {
     introTitleStrong: "Стоимость наших услуг.",
     currencyDisclaimer:
       "* Цены в злотых (zł). Точная стоимость фиксируется после диагностики, до начала работ.",
+    paymentNote: "💳 Карта или наличные · 🧾 Фактура VAT",
     scrollHint: "Листайте таблицу вбок →",
     panels: {
       paint: {
@@ -847,7 +899,8 @@ export const ru: Dictionary = {
               ],
             },
           ],
-          footnote: "* Шиномонтажные услуги оплачиваются отдельно.",
+          footnote:
+            "* Точная цена — после бесплатной диагностики. Шиномонтажные услуги оплачиваются отдельно.",
         },
       },
       diamond: {
@@ -1107,6 +1160,13 @@ export const ru: Dictionary = {
         title: "Ремонт и восстановление дисков",
         summary:
           "Правка геометрии, устранение сколов и трещин — сначала диагностика, затем аккуратное восстановление под покраску.",
+        linkLabel: "Подробнее",
+      },
+      wheelStraightening: {
+        category: "Правка",
+        title: "Правка дисков",
+        summary:
+          "От 100 zł за диск — диагностика биения, правка на гидравлическом станке, контроль и балансировка.",
         linkLabel: "Подробнее",
       },
       diamondCutting: {
@@ -1477,14 +1537,14 @@ export const ru: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Скидка на первый визит",
     carouselAriaLabel: "Скидка на первый визит Rim Studio",
-    title: "Знакомство с Rim Studio — минус 20% на любую услугу",
+    title: "Знакомство с Rim Studio — минус 10% на любую услугу",
     body:
       "Первый раз всегда страшно доверять диски новому мастеру. Поэтому знакомство — со скидкой: оцените качество и решите, остаться ли с нами.",
     validityNote: "Акция действует до 31 декабря 2026 года.",
     card: {
       brand: "Rim Studio",
       badge: "Первый визит",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "скидка на любую услугу",
       validUntil: "до 31.12.2026",
       audienceLabel: "Для кого",

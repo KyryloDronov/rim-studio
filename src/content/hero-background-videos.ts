@@ -10,6 +10,7 @@ export const SERVICE_HERO_BACKGROUND_VIDEOS: Record<
 > = {
   wheelPainting: "/video/wheel-painting.mp4",
   wheelRepair: "/video/wheel-repair.mp4",
+  wheelStraightening: "/video/wheel-repair.mp4",
   diamondCutting: "/video/diamond-cutting.mp4",
   tireMounting: "/video/tire-mounting.mp4",
   caliperPainting: "/video/caliper-painting.mp4",

@@ -114,6 +114,7 @@ export type Dictionary = Readonly<{
     services: Readonly<{
       wheelPainting: string;
       wheelRepair: string;
+      wheelStraightening: string;
       diamondCutting: string;
       tireMounting: string;
       caliperPainting: string;
@@ -135,6 +136,7 @@ export type Dictionary = Readonly<{
       Record<
         | "wheelPainting"
         | "wheelRepair"
+        | "wheelStraightening"
         | "diamondCutting"
         | "tireMounting"
         | "caliperPainting"
@@ -300,6 +302,7 @@ export type Dictionary = Readonly<{
       Record<
         | "wheelPainting"
         | "wheelRepair"
+        | "wheelStraightening"
         | "diamondCutting"
         | "tireMounting"
         | "caliperPainting"

@@ -5,6 +5,7 @@ const LEAD_CONTENT_NAMES: Record<ConsultationSourceId, string> = {
   home: "consultation-hero",
   wheelPainting: "service-wheel-painting",
   wheelRepair: "service-wheel-repair",
+  wheelStraightening: "service-wheel-straightening",
   diamondCutting: "service-diamond-cutting",
   tireMounting: "service-tire-mounting",
   caliperPainting: "service-caliper-painting",

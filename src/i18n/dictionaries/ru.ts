@@ -36,6 +36,7 @@ export const ru: Dictionary = {
     services: {
       wheelPainting: "Покраска дисков",
       wheelRepair: "Ремонт дисков",
+      wheelStraightening: "Правка дисков",
       diamondCutting: "Алмазная шлифовка дисков",
       tireMounting: "Шиномонтаж",
       caliperPainting: "Покраска суппортов",
@@ -139,6 +140,51 @@ export const ru: Dictionary = {
             },
           ],
           ctaPrimary: { label: "Записаться на диагностику" },
+        },
+      },
+      wheelStraightening: {
+        title: "Правка дисков",
+        lead:
+          "Кривой диск после ямы или бордюра? Проверим биение и выправим литой или стальной диск. Без очередей. Говорим по-русски.",
+        banner: {
+          layout: "tiles",
+          titleLines: [
+            { text: "Правка дисков в Варшаве" },
+            { text: "— от 100 zł", accent: true },
+          ],
+          ledeParts: [
+            {
+              text: "Кривой диск после ямы или бордюра? Проверим биение и выправим литой или стальной диск. Без очередей. ",
+            },
+            { text: "Говорим по-русски.", accent: true },
+          ],
+          highlights: [
+            {
+              id: "from-price",
+              icon: "circleDot",
+              title: "От 100 zł",
+              subtitle: "За диск, после диагностики",
+            },
+            {
+              id: "steel-alu",
+              icon: "wrench",
+              title: "Литые и стальные",
+              subtitle: "Правим оба типа дисков",
+            },
+            {
+              id: "speed",
+              icon: "clock",
+              title: "1–3 дня",
+              subtitle: "Часто быстрее",
+            },
+            {
+              id: "warranty",
+              icon: "shieldCheck",
+              title: "Гарантия до 12 мес.",
+              subtitle: "На выполненную услугу",
+            },
+          ],
+          ctaPrimary: { label: "Записаться" },
         },
       },
       diamondCutting: {
@@ -643,6 +689,10 @@ export const ru: Dictionary = {
           body:
             "Оценим повреждения и предложим вариант ремонта с понятным сроком и ценой.",
         },
+        wheelStraightening: {
+          body:
+            "Проверим биение диска, оценим правку и согласуем удобное время визита.",
+        },
         diamondCutting: {
           body:
             "Подскажем по алмазной проточке, сочетанию с покраской и срокам работ.",
@@ -849,7 +899,8 @@ export const ru: Dictionary = {
               ],
             },
           ],
-          footnote: "* Шиномонтажные услуги оплачиваются отдельно.",
+          footnote:
+            "* Точная цена — после бесплатной диагностики. Шиномонтажные услуги оплачиваются отдельно.",
         },
       },
       diamond: {
@@ -1109,6 +1160,13 @@ export const ru: Dictionary = {
         title: "Ремонт и восстановление дисков",
         summary:
           "Правка геометрии, устранение сколов и трещин — сначала диагностика, затем аккуратное восстановление под покраску.",
+        linkLabel: "Подробнее",
+      },
+      wheelStraightening: {
+        category: "Правка",
+        title: "Правка дисков",
+        summary:
+          "От 100 zł за диск — диагностика биения, правка на гидравлическом станке, контроль и балансировка.",
         linkLabel: "Подробнее",
       },
       diamondCutting: {

@@ -1,7 +1,8 @@
 "use client";
 
 import { CalendarDays } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useBooksy } from "@/components/BooksyWidget/BooksyContext";
 import { trackGaBooksyOpen } from "@/lib/analytics/track";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -79,10 +80,19 @@ function wireOverlay(overlay: HTMLElement): void {
  */
 export function BooksyWidget() {
   const { locale } = useLocale();
+  const pathname = usePathname() ?? "/";
   const { registerBooksyOpen } = useBooksy();
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const releaseScrollRef = useRef<(() => void) | undefined>(undefined);
+  /* Ads landing has its own sticky Call/WhatsApp bar — hide FAB on mobile. */
+  const hideFabOnMobile = useMemo(() => {
+    const path = pathname.replace(/^\/(ru|pl)(?=\/|$)/, "") || "/";
+    return (
+      path === "/services/wheel-straightening" ||
+      path.startsWith("/services/wheel-straightening/")
+    );
+  }, [pathname]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -191,7 +201,7 @@ export function BooksyWidget() {
       <div ref={hostRef} className={styles.host} aria-hidden />
       <button
         type="button"
-        className={styles.fab}
+        className={`${styles.fab}${hideFabOnMobile ? ` ${styles.fabHiddenOnMobile}` : ""}`}
         onClick={openBooksy}
         disabled={!ready}
         aria-busy={!ready}

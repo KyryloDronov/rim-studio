@@ -17,6 +17,7 @@ export const CONSULTATION_SOURCE_IDS: ReadonlyArray<ConsultationSourceId> = [
   "home",
   "wheelPainting",
   "wheelRepair",
+  "wheelStraightening",
   "diamondCutting",
   "tireMounting",
   "caliperPainting",

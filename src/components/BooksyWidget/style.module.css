@@ -52,6 +52,12 @@
     box-shadow 0.2s ease;
 }
 
+@media (max-width: 767px) {
+  .fabHiddenOnMobile {
+    display: none !important;
+  }
+}
+
 .fab:hover {
   background: var(--brand-accent-400);
   transform: translateY(-1px);

@@ -312,5 +312,37 @@
       "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
       "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
     }
+  ],
+  "wheelStraightening": [
+    {
+      "id": "wheelStraightening-1",
+      "question": "Ile kosztuje prostowanie felgi?",
+      "answer": "Od 100 zł za sztukę, zależnie od rozmiaru i uszkodzenia. Ostateczna cena po bezpłatnej diagnostyce."
+    },
+    {
+      "id": "wheelStraightening-2",
+      "question": "Ile trwa?",
+      "answer": "Zwykle od kilku godzin do 1–3 dni."
+    },
+    {
+      "id": "wheelStraightening-3",
+      "question": "Czy można wyprostować felgę stalową?",
+      "answer": "Tak, prostujemy felgi aluminiowe i stalowe."
+    },
+    {
+      "id": "wheelStraightening-4",
+      "question": "Czy pękniętą felgę da się naprawić?",
+      "answer": "Często tak — spawamy TIG. Ocenimy po zdjęciu na WhatsApp."
+    },
+    {
+      "id": "wheelStraightening-5",
+      "question": "Czy dają Państwo gwarancję?",
+      "answer": "Tak, do 12 miesięcy."
+    },
+    {
+      "id": "wheelStraightening-payment",
+      "question": "Jakie formy płatności akceptujecie? Czy wystawiacie fakturę VAT?",
+      "answer": "Akceptujemy płatność kartą i gotówką. Wystawiamy faktury VAT – wystarczy podać NIP przed płatnością."
+    }
   ]
 }

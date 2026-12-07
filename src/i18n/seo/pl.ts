@@ -74,6 +74,16 @@ export const seoPl: SeoCopy = {
         "Naprawa felg w Warszawie: prostowanie geometrii, usuwanie wgnieceń, spawanie TIG i przygotowanie pod lakier. Diagnostyka w Rim Studio.",
       keywords: ["naprawa felg Warszawa", "prostowanie felg", "spawanie felg"],
     },
+    wheelStraightening: {
+      title: "Prostowanie felg Warszawa — od 100 zł | RIM Studio",
+      description:
+        "Prostowanie felg aluminiowych i stalowych w Warszawie i okolicach. Od 100 zł, gwarancja do 12 mies. Umów wizytę lub napisz na WhatsApp.",
+      keywords: [
+        "prostowanie felg Warszawa",
+        "prostowanie felg od 100 zł",
+        "wyważanie felg Pruszków",
+      ],
+    },
     diamondCutting: {
       title: "Szlifowanie diamentowe felg Warszawa | Rim Studio",
       description:

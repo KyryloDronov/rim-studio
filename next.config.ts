@@ -78,6 +78,27 @@ const nextConfig: NextConfig = {
         destination: "/favicon/favicon.ico",
         permanent: true,
       },
+      /* Google Ads vanity URLs → canonical service landing (query preserved). */
+      {
+        source: "/prostowanie-felg",
+        destination: "/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/pl/prostowanie-felg",
+        destination: "/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/ru/pravka-diskov",
+        destination: "/ru/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/pravka-diskov",
+        destination: "/ru/services/wheel-straightening",
+        permanent: true,
+      },
     ];
   },
   async headers() {

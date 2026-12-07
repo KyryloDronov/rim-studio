@@ -45,6 +45,7 @@ const TELEGRAM_PAGE_LABELS_RU: Record<ConsultationPageId, string> = {
   home: "Главная страница",
   wheelPainting: "Покраска дисков",
   wheelRepair: "Ремонт дисков",
+  wheelStraightening: "Правка дисков",
   diamondCutting: "Алмазная проточка",
   tireMounting: "Шиномонтаж",
   caliperPainting: "Покраска суппортов",

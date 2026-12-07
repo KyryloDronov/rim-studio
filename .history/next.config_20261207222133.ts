@@ -15,6 +15,10 @@ const CONTENT_SECURITY_POLICY_REPORT_ONLY = [
     "https://connect.facebook.net",
     "https://booksy.com",
     "https://*.booksy.com",
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://googleads.g.doubleclick.net",
+    "https://www.googleadservices.com",
   ].join(" "),
   ["style-src", "'self'", "'unsafe-inline'", "https://api.mapbox.com"].join(
     " ",
@@ -38,12 +42,22 @@ const CONTENT_SECURITY_POLICY_REPORT_ONLY = [
     "https://events.mapbox.com",
     "https://booksy.com",
     "https://*.booksy.com",
+    "https://www.google-analytics.com",
+    "https://analytics.google.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googletagmanager.com",
+    "https://www.google.com",
+    "https://googleads.g.doubleclick.net",
+    "https://stats.g.doubleclick.net",
+    "https://www.googleadservices.com",
   ].join(" "),
   [
     "frame-src",
     "https://booksy.com",
     "https://*.booksy.com",
     "https://www.facebook.com",
+    "https://www.googletagmanager.com",
   ].join(" "),
   ["worker-src", "'self'", "blob:"].join(" "),
   ["media-src", "'self'", "blob:"].join(" "),
@@ -62,6 +76,27 @@ const nextConfig: NextConfig = {
       {
         source: "/favicon.ico",
         destination: "/favicon/favicon.ico",
+        permanent: true,
+      },
+      /* Google Ads vanity URLs → canonical service landing (query preserved). */
+      {
+        source: "/prostowanie-felg",
+        destination: "/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/pl/prostowanie-felg",
+        destination: "/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/ru/pravka-diskov",
+        destination: "/ru/services/wheel-straightening",
+        permanent: true,
+      },
+      {
+        source: "/pravka-diskov",
+        destination: "/ru/services/wheel-straightening",
         permanent: true,
       },
     ];

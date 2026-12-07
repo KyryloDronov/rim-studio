@@ -86,6 +86,11 @@ export function resolvePricingTabOrder(
 export function resolveBeforeAfterTabOrder(
   featured?: PricingTabId,
 ): ReadonlyArray<PricingTabId> {
+  /* Service landings may feature a catalog tab that is normally hidden
+     from the home examples bar (e.g. repair on prostowanie). */
+  if (featured && !BEFORE_AFTER_TAB_ORDER.includes(featured)) {
+    return [featured, ...BEFORE_AFTER_TAB_ORDER];
+  }
   return resolveTabOrder(BEFORE_AFTER_TAB_ORDER, featured);
 }
 
@@ -93,7 +98,11 @@ export function resolveBeforeAfterTabOrder(
 export function resolveBeforeAfterActiveTab(
   featured?: PricingTabId,
 ): PricingTabId {
-  if (featured && BEFORE_AFTER_TAB_ORDER.includes(featured)) {
+  if (
+    featured &&
+    (BEFORE_AFTER_TAB_ORDER.includes(featured) ||
+      BEFORE_AFTER_HIDDEN_TABS.includes(featured))
+  ) {
     return featured;
   }
   return BEFORE_AFTER_TAB_ORDER[0] ?? "paint";

@@ -1,18 +1,21 @@
 "use client";
 
 import { CalendarDays } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useBooksy } from "@/components/BooksyWidget/BooksyContext";
+import { trackGaBooksyOpen } from "@/lib/analytics/track";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { lockScroll } from "@/lib/scrollLock";
 
 import styles from "./style.module.css";
 
+export { BooksyProvider, useBooksy } from "@/components/BooksyWidget/BooksyContext";
+
 const BOOKSY_WIDGET_ID =
   process.env.NEXT_PUBLIC_BOOKSY_WIDGET_ID?.trim() || "364393";
-const BOOKSY_COUNTRY =
-  process.env.NEXT_PUBLIC_BOOKSY_COUNTRY?.trim() || "pl";
-/** Booksy embed lang from the provided snippet (`uk`). */
-const BOOKSY_LANG = process.env.NEXT_PUBLIC_BOOKSY_LANG?.trim() || "uk";
+/** Studio is in Poland — Booksy marketplace country is always PL. */
+const BOOKSY_COUNTRY = "pl";
 
 const FAB_LABEL = {
   pl: "Zarezerwuj",
@@ -77,15 +80,34 @@ function wireOverlay(overlay: HTMLElement): void {
  */
 export function BooksyWidget() {
   const { locale } = useLocale();
+  const pathname = usePathname() ?? "/";
+  const { registerBooksyOpen } = useBooksy();
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const releaseScrollRef = useRef<(() => void) | undefined>(undefined);
+  /* Ads landing has its own sticky Call/WhatsApp bar — hide FAB on mobile. */
+  const hideFabOnMobile = useMemo(() => {
+    const path = pathname.replace(/^\/(ru|pl)(?=\/|$)/, "") || "/";
+    return (
+      path === "/services/wheel-straightening" ||
+      path.startsWith("/services/wheel-straightening/")
+    );
+  }, [pathname]);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || host.dataset.booksyMounted === "1") return;
+    if (!host) return;
 
-    const src = `https://booksy.com/widget/code.js?id=${encodeURIComponent(BOOKSY_WIDGET_ID)}&country=${encodeURIComponent(BOOKSY_COUNTRY)}&lang=${encodeURIComponent(BOOKSY_LANG)}`;
+    setReady(false);
+    host.replaceChildren();
+    delete host.dataset.booksyMounted;
+    if (typeof window !== "undefined") {
+      delete window.booksy;
+    }
+
+    /* Widget UI language follows site locale (pl | ru). */
+    const booksyLang = locale === "ru" ? "ru" : "pl";
+    const src = `https://booksy.com/widget/code.js?id=${encodeURIComponent(BOOKSY_WIDGET_ID)}&country=${encodeURIComponent(BOOKSY_COUNTRY)}&lang=${encodeURIComponent(booksyLang)}`;
 
     const script = document.createElement("script");
     script.src = src;
@@ -110,13 +132,14 @@ export function BooksyWidget() {
       } catch {
         /* ignore */
       }
+      host.replaceChildren();
       delete host.dataset.booksyMounted;
       if (typeof window !== "undefined") {
         delete window.booksy;
       }
       setReady(false);
     };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     const syncChrome = () => {
@@ -161,18 +184,24 @@ export function BooksyWidget() {
   }, [locale]);
 
   const openBooksy = useCallback(() => {
+    trackGaBooksyOpen();
     const button = hostRef.current?.querySelector<HTMLElement>(
       ".booksy-widget-button",
     );
     button?.click();
   }, []);
 
+  useEffect(() => {
+    registerBooksyOpen(openBooksy, ready);
+    return () => registerBooksyOpen(null, false);
+  }, [openBooksy, ready, registerBooksyOpen]);
+
   return (
     <>
       <div ref={hostRef} className={styles.host} aria-hidden />
       <button
         type="button"
-        className={styles.fab}
+        className={`${styles.fab}${hideFabOnMobile ? ` ${styles.fabHiddenOnMobile}` : ""}`}
         onClick={openBooksy}
         disabled={!ready}
         aria-busy={!ready}

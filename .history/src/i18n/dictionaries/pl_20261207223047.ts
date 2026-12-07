@@ -36,6 +36,7 @@ export const pl: Dictionary = {
     services: {
       wheelPainting: "Lakierowanie felg",
       wheelRepair: "Naprawa felg",
+      wheelStraightening: "Prostowanie felg",
       diamondCutting: "Szlifowanie diamentowe felg",
       tireMounting: "Montaż opon",
       caliperPainting: "Lakierowanie zacisków",
@@ -137,6 +138,51 @@ export const pl: Dictionary = {
             },
           ],
           ctaPrimary: { label: "Umów diagnostykę" },
+        },
+      },
+      wheelStraightening: {
+        title: "Prostowanie felg",
+        lead:
+          "Krzywa felga po dziurze lub krawężniku? Sprawdzimy bicie i wyprostujemy felgę aluminiową lub stalową. Bez kolejek.",
+        banner: {
+          layout: "tiles",
+          titleLines: [
+            { text: "Prostowanie felg Warszawa" },
+            { text: "— od 100 zł", accent: true },
+          ],
+          ledeParts: [
+            {
+              text: "Krzywa felga po dziurze lub krawężniku? Sprawdzimy bicie i wyprostujemy felgę aluminiową lub stalową. ",
+            },
+            { text: "Bez kolejek.", accent: true },
+          ],
+          highlights: [
+            {
+              id: "from-price",
+              icon: "circleDot",
+              title: "Od 100 zł",
+              subtitle: "Za sztukę, po diagnostyce",
+            },
+            {
+              id: "steel-alu",
+              icon: "wrench",
+              title: "Aluminium i stal",
+              subtitle: "Prostujemy oba typy felg",
+            },
+            {
+              id: "speed",
+              icon: "clock",
+              title: "1–3 dni",
+              subtitle: "Często szybciej",
+            },
+            {
+              id: "warranty",
+              icon: "shieldCheck",
+              title: "Gwarancja do 12 mies.",
+              subtitle: "Na wykonaną usługę",
+            },
+          ],
+          ctaPrimary: { label: "Umów wizytę" },
         },
       },
       diamondCutting: {
@@ -445,7 +491,7 @@ export const pl: Dictionary = {
           id: "cookies",
           title: "8. Cookies",
           paragraphs: [
-            "Strona używa cookies niezbędnych do działania (język, sesja) oraz cookies analitycznych i marketingowych (m.in. Meta Pixel). Informujemy o tym w banerze cookies.",
+            "Strona używa cookies niezbędnych do działania (język, sesja) oraz cookies analitycznych i marketingowych (m.in. Meta Pixel, Google Analytics 4, Google Tag Manager, Google Ads). Informujemy o tym w banerze cookies. Szczegóły: https://policies.google.com/privacy",
           ],
         },
         {
@@ -637,6 +683,10 @@ export const pl: Dictionary = {
           body:
             "Ocenimy uszkodzenia i zaproponujemy naprawę z jasnym terminem i ceną.",
         },
+        wheelStraightening: {
+          body:
+            "Sprawdzimy bicie felgi, wycenimy prostowanie i umówimy dogodny termin.",
+        },
         diamondCutting: {
           body:
             "Pomożemy dobrać toczenie diamentowe, lakier i harmonogram prac.",
@@ -734,6 +784,8 @@ export const pl: Dictionary = {
     callbackSuccessBody: "Oddzwonimy w najbliższym czasie roboczym.",
     socialTitle: "Social media",
     emailLabel: "Email",
+    paymentTitle: "Płatność",
+    paymentValue: "karta, gotówka · Faktura VAT",
     whatsAppAriaLabel: "Napisz do nas na WhatsApp",
     instagramDmAriaLabel: "Wyślij wiadomość na Instagramie",
   },
@@ -742,6 +794,7 @@ export const pl: Dictionary = {
     introTitleStrong: "Koszt naszych usług.",
     currencyDisclaimer:
       "* Ceny w złotych (zł). Dokładną kwotę ustalamy po diagnostyce — przed rozpoczęciem prac.",
+    paymentNote: "💳 Karta lub gotówka · 🧾 Faktura VAT",
     scrollHint: "Przewiń tabelę w poziomie →",
     panels: {
       paint: {
@@ -841,7 +894,8 @@ export const pl: Dictionary = {
               ],
             },
           ],
-          footnote: "* Usługi wulkanizacji są płatne oddzielnie.",
+          footnote:
+            "* Ostateczna cena po bezpłatnej diagnostyce. Usługi wulkanizacji są płatne oddzielnie.",
         },
       },
       diamond: {
@@ -1101,6 +1155,13 @@ export const pl: Dictionary = {
         title: "Naprawa i renowacja felg",
         summary:
           "Prawienie geometrii, usuwanie odprysków i pęknięć — najpierw diagnostyka, potem staranna renowacja pod lakier.",
+        linkLabel: "Więcej",
+      },
+      wheelStraightening: {
+        category: "Prostowanie",
+        title: "Prostowanie felg",
+        summary:
+          "Od 100 zł za sztukę — diagnostyka bicia, prostowanie na maszynie hydraulicznej, kontrola i wyważanie.",
         linkLabel: "Więcej",
       },
       diamondCutting: {
@@ -1471,14 +1532,14 @@ export const pl: Dictionary = {
   firstVisitPromo: {
     eyebrow: "Zniżka na pierwszą wizytę",
     carouselAriaLabel: "Zniżka na pierwszą wizytę Rim Studio",
-    title: "Poznaj Rim Studio — 20% mniej na dowolną usługę",
+    title: "Poznaj Rim Studio — 10% mniej na dowolną usługę",
     body:
       "Pierwszy raz zawsze trudno oddać felgi nowemu fachowcu. Dlatego na start — zniżka: oceń jakość i zdecyduj, czy zostajesz z nami.",
     validityNote: "Promocja obowiązuje do 31 grudnia 2026 r.",
     card: {
       brand: "Rim Studio",
       badge: "Pierwsza wizyta",
-      discount: "20%",
+      discount: "10%",
       discountLabel: "zniżki na dowolną usługę",
       validUntil: "do 31.12.2026",
       audienceLabel: "Dla kogo",
